@@ -133,6 +133,35 @@ describe("ifx-navbar", () => {
                 expect(firstNavItem.classList.contains("active")).toBe(false);
                 expect(secondNavItem.classList.contains("active")).toBe(true);
         });
+        it("activates the top-level parent when a nested navbar item is clicked", async () => {
+            const page = await newSpecPage({
+                components: [Navbar, NavbarItem],
+                html: `
+                    <ifx-navbar>
+                        <ifx-navbar-item slot="left-item">
+                            Parent
+                            <ifx-navbar-item>Nested item</ifx-navbar-item>
+                        </ifx-navbar-item>
+                        <ifx-navbar-item slot="left-item">Other item</ifx-navbar-item>
+                    </ifx-navbar>
+                `,
+            });
+            const items = page.root.querySelectorAll("ifx-navbar-item");
+            const parentItem = items[0];
+            const nestedItem = items[1];
+            const otherItem = items[2];
+
+            nestedItem.shadowRoot
+                .querySelector(".navbar__item")
+                .dispatchEvent(new MouseEvent("click", { bubbles: true }));
+            await page.waitForChanges();
+
+            expect(parentItem.active).toBe(true);
+            expect(parentItem.shadowRoot.querySelector(".navbar__item").classList.contains("active")).toBe(true);
+            expect(nestedItem.active).toBe(false);
+            expect(nestedItem.shadowRoot.querySelector(".navbar__item").classList.contains("active")).toBe(false);
+            expect(otherItem.active).toBe(false);
+        });
     it.each(["click", "Enter"])(
         "preserves the active selection when an icon-only item receives %s",
         async (interaction) => {
@@ -318,8 +347,9 @@ describe("ifx-navbar", () => {
                 removeEventListener: jest.fn(),
             })),
         });
-        // Mock private method via prototype cast
-        (Navbar.prototype as any).moveNavItemsToSidebar = jest.fn();
+        const moveNavItemsToSidebarSpy = jest
+            .spyOn(Navbar.prototype as any, "moveNavItemsToSidebar")
+            .mockImplementation(jest.fn());
         const page = await newSpecPage({
             components: [Navbar, NavbarItem],
             html: `
@@ -331,5 +361,129 @@ describe("ifx-navbar", () => {
         });
         // Verify the method was called during component initialization
         expect(page.rootInstance.moveNavItemsToSidebar).toHaveBeenCalled();
+        moveNavItemsToSidebarSpy.mockRestore();
     });
+    it("auto-hides labels only for navbar items that have both icon and label", async () => {
+        const page = await newSpecPage({
+            components: [Navbar, NavbarItem],
+            html: `
+        <ifx-navbar>
+          <ifx-navbar-item slot="left-item" icon="home-16">Home</ifx-navbar-item>
+          <ifx-navbar-item slot="left-item">Products</ifx-navbar-item>
+          <ifx-navbar-item slot="right-item" icon="user-16">Account</ifx-navbar-item>
+        </ifx-navbar>
+      `,
+        });
+        const navbar = page.rootInstance as any;
+        const items = page.root.querySelectorAll("ifx-navbar-item");
+        const iconLeftItem = items[0] as HTMLIfxNavbarItemElement;
+        const labelOnlyItem = items[1] as HTMLIfxNavbarItemElement;
+        const iconRightItem = items[2] as HTMLIfxNavbarItemElement;
+        const container = page.root.shadowRoot.querySelector(
+            ".navbar__container",
+        ) as HTMLElement;
+
+        Object.defineProperty(container, "clientWidth", {
+            configurable: true,
+            value: 600,
+        });
+        iconLeftItem.getBoundingClientRect = jest.fn().mockReturnValue({
+            right: 430,
+        });
+        labelOnlyItem.getBoundingClientRect = jest.fn().mockReturnValue({
+            right: 520,
+        });
+        iconRightItem.getBoundingClientRect = jest.fn().mockReturnValue({
+            left: 500,
+        });
+
+        navbar.updateOverflowLabels();
+        await page.waitForChanges();
+
+        expect(iconLeftItem.showLabel).toBe(false);
+        expect(iconRightItem.showLabel).toBe(false);
+        expect(labelOnlyItem.showLabel).toBe(true);
+        expect(
+            iconLeftItem.hasAttribute("data-navbar-overflow-label-hidden"),
+        ).toBe(true);
+        expect(
+            labelOnlyItem.hasAttribute("data-navbar-overflow-label-hidden"),
+        ).toBe(false);
+    });
+
+    it("restores auto-hidden labels when enough navbar width is available", async () => {
+        const page = await newSpecPage({
+            components: [Navbar, NavbarItem],
+            html: `
+        <ifx-navbar>
+          <ifx-navbar-item slot="left-item" icon="home-16">Home</ifx-navbar-item>
+          <ifx-navbar-item slot="right-item" icon="user-16">Account</ifx-navbar-item>
+        </ifx-navbar>
+      `,
+        });
+        const navbar = page.rootInstance as any;
+        const items = page.root.querySelectorAll("ifx-navbar-item");
+        const leftItem = items[0] as HTMLIfxNavbarItemElement;
+        const rightItem = items[1] as HTMLIfxNavbarItemElement;
+        const container = page.root.shadowRoot.querySelector(
+            ".navbar__container",
+        ) as HTMLElement;
+        let containerWidth = 600;
+
+        Object.defineProperty(container, "clientWidth", {
+            configurable: true,
+            get: () => containerWidth,
+        });
+        leftItem.getBoundingClientRect = jest.fn().mockReturnValue({
+            right: 520,
+        });
+        rightItem.getBoundingClientRect = jest.fn().mockReturnValue({
+            left: 500,
+        });
+
+        navbar.updateOverflowLabels();
+        await page.waitForChanges();
+        expect(leftItem.showLabel).toBe(false);
+        expect(rightItem.showLabel).toBe(false);
+
+        containerWidth = 621;
+        navbar.updateOverflowLabels();
+        await page.waitForChanges();
+
+        expect(leftItem.showLabel).toBe(true);
+        expect(rightItem.showLabel).toBe(true);
+        expect(
+            leftItem.hasAttribute("data-navbar-overflow-label-hidden"),
+        ).toBe(false);
+    });
+
+    it("hides labels for right-side items that remain visible on mobile and restores them on desktop", async () => {
+        const page = await newSpecPage({
+            components: [Navbar, NavbarItem],
+            html: `
+        <ifx-navbar>
+          <ifx-navbar-item slot="right-item" icon="user-16" hide-on-mobile="false">Account</ifx-navbar-item>
+        </ifx-navbar>
+      `,
+        });
+        const navbar = page.rootInstance as any;
+        const item = page.root.querySelector(
+            "ifx-navbar-item",
+        ) as HTMLIfxNavbarItemElement;
+        navbar.watchForSlotReset = jest.fn();
+
+        await navbar.moveNavItemsToSidebar({ matches: true });
+        await page.waitForChanges();
+
+        expect(item.hideOnMobile).toBe(false);
+        expect(item.showLabel).toBe(true);
+        expect(item.classList.contains("mobile-label-hidden")).toBe(true);
+
+        await navbar.moveNavItemsToSidebar({ matches: false });
+        await page.waitForChanges();
+
+        expect(item.showLabel).toBe(true);
+        expect(item.classList.contains("mobile-label-hidden")).toBe(false);
+    });
+
 });
