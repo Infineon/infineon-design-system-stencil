@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import { IfxSegment, IfxSegmentedControl } from '@infineon/infineon-design-system-vue';
+import { IfxSegment, IfxSegmentedControl } from '@infineon/design-system-vue';
 
 const handleChange = (event: CustomEvent) => {
   console.log('ifxChange:', event);
@@ -33,10 +33,12 @@ ${'</'}script>
       name="segmented-control"
       value=""
       :error="false"
-      :required="false">
+      :required="false"
+      @ifxChange="handleChange">
       <ifx-segment
         value="Value1"
-        icon="star-16" />
+        icon="star-16"
+        @segmentSelect="handleSegmentSelect" />
       <ifx-segment
         value="Value2"
         icon="star-16" />
@@ -64,10 +66,12 @@ ${'</'}template>`;
       name="segmented-control"
       value=""
       :error="false"
-      :required="false">
+      :required="false"
+      @ifxChange="handleChange">
       <ifx-segment
         value="Value1"
-        icon="star-16" />
+        icon="star-16"
+        @segmentSelect="handleSegmentSelect" />
       <ifx-segment
         value="Value2"
         icon="star-16" />

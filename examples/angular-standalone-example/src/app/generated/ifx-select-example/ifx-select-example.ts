@@ -1,4 +1,4 @@
-import { IfxSelect, IfxSelectOption } from '@infineon/infineon-design-system-angular/standalone';
+import { IfxSelect, IfxSelectOption } from '@infineon/design-system-angular/standalone';
 import { Component } from '@angular/core';
 
 @Component({
@@ -8,7 +8,7 @@ import { Component } from '@angular/core';
 	styleUrl: './ifx-select-example.scss'
 })
 export class IfxSelectExample {
-  protected readonly tsCode = `import { IfxSelect, IfxSelectOption } from &#039;@infineon/infineon-design-system-angular/standalone&#039;;
+  protected readonly tsCode = `import { IfxSelect, IfxSelectOption } from &#039;@infineon/design-system-angular/standalone&#039;;
 import { Component } from &#039;@angular/core&#039;;
 
 @Component({
@@ -55,13 +55,12 @@ export class IfxSelectExample {
     [error]=&quot;false&quot;
     [disabled]=&quot;false&quot;
     [readOnly]=&quot;false&quot;
-    [required]=&quot;false&quot;&gt;
-    &lt;ifx-select-option
-      value=&quot;a&quot;
-      (ifxClear)=&quot;handleClear(\$any(\$event))&quot;
-      (ifxInput)=&quot;handleInput(\$any(\$event))&quot;
-      (ifxOpen)=&quot;handleOpen(\$any(\$event))&quot;
-      (ifxSelect)=&quot;handleSelect(\$any(\$event))&quot;&gt;Option A&lt;/ifx-select-option&gt;
+    [required]=&quot;false&quot;
+    (ifxClear)=&quot;handleClear(\$any(\$event))&quot;
+    (ifxInput)=&quot;handleInput(\$any(\$event))&quot;
+    (ifxOpen)=&quot;handleOpen(\$any(\$event))&quot;
+    (ifxSelect)=&quot;handleSelect(\$any(\$event))&quot;&gt;
+    &lt;ifx-select-option value=&quot;a&quot;&gt;Option A&lt;/ifx-select-option&gt;
     &lt;ifx-select-option value=&quot;b&quot;&gt;Option B&lt;/ifx-select-option&gt;
     &lt;ifx-select-option value=&quot;c&quot;&gt;Option C&lt;/ifx-select-option&gt;
     &lt;ifx-select-option

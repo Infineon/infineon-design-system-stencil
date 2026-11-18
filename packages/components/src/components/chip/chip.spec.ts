@@ -33,19 +33,96 @@ describe("ifx-chip", () => {
 <ifx-chip placeholder="Select an option">
   <template shadowrootmode="open">
     <div class="chip" part="chip">
-      <div aria-controls="dropdown" aria-expanded="false" aria-haspopup="listbox" aria-value="" class="chip__wrapper chip__wrapper--medium chip__wrapper--single outlined" role="combobox" tabindex="0" part="label-wrapper">
-        <div class="wrapper__label" part="label">
+      <button class="chip__wrapper chip__wrapper--action chip__wrapper--medium chip__wrapper--single outlined" part="label-wrapper" tabindex="0" type="button">
+        <span class="wrapper__label" part="label">
           Select an option
-        </div>
-        <div class="wrapper__open-button">
-          <ifx-icon icon="chevron-down-16">
-          </ifx-icon>
-        </div>
-      </div>
+        </span>
+      </button>
     </div>
   </template>
 </ifx-chip>
 `);
+  });
+
+  it("renders a native anchor when href is set", async () => {
+    const page = await newSpecPage({
+      components: [Chip, ChipItem, MockInfineonIconStencil, MockInfineonIndicator],
+      html: `<ifx-chip placeholder="Visit Infineon" href="https://www.infineon.com/" target="_top" value="selected">
+               <ifx-chip-item value="option1">Option 1</ifx-chip-item>
+             </ifx-chip>`,
+    });
+    const root = page.root!;
+    const shadowRoot = root.shadowRoot!;
+    const anchor = shadowRoot.querySelector<HTMLAnchorElement>("a")!;
+
+    expect(anchor.getAttribute("href")).toBe("https://www.infineon.com/");
+    expect(anchor.getAttribute("target")).toBe("_top");
+    expect(shadowRoot.querySelector("button")).toBeNull();
+    expect(shadowRoot.querySelector(".wrapper__open-button")).toBeNull();
+    expect(shadowRoot.querySelector(".chip__dropdown")).toBeNull();
+    expect(shadowRoot.querySelector("ifx-chip-item")).toBeNull();
+    expect(page.rootInstance.selectedOptions).toEqual([]);
+  });
+
+  it("renders an action button when href is present but empty", async () => {
+    const page = await newSpecPage({
+      components: [Chip, ChipItem, MockInfineonIconStencil, MockInfineonIndicator],
+      html: `<ifx-chip placeholder="Run action" href="" value="selected">
+               <ifx-chip-item value="option1">Option 1</ifx-chip-item>
+             </ifx-chip>`,
+    });
+    const root = page.root!;
+    const shadowRoot = root.shadowRoot!;
+    const button = shadowRoot.querySelector<HTMLButtonElement>("button")!;
+    const clickSpy = jest.fn();
+    const ifxChangeSpy = jest.fn();
+    root.addEventListener("click", clickSpy);
+    root.addEventListener("ifxChange", ifxChangeSpy);
+
+    expect(button.type).toBe("button");
+    expect(button.textContent.trim()).toBe("Run action");
+    expect(shadowRoot.querySelector("a")).toBeNull();
+    expect(shadowRoot.querySelector(".wrapper__open-button")).toBeNull();
+    expect(shadowRoot.querySelector(".chip__dropdown")).toBeNull();
+    expect(shadowRoot.querySelector("ifx-chip-item")).toBeNull();
+    expect(page.rootInstance.selectedOptions).toEqual([]);
+
+    button.click();
+    await page.waitForChanges();
+
+    expect(clickSpy).toHaveBeenCalledTimes(1);
+    expect(ifxChangeSpy).not.toHaveBeenCalled();
+  });
+
+  it("does not activate a selectable action chip when read-only", async () => {
+    const page = await newSpecPage({
+      components: [Chip, ChipItem, MockInfineonIconStencil, MockInfineonIndicator],
+      html: `<ifx-chip placeholder="Run action" read-only="true" selectable="true"></ifx-chip>`,
+    });
+    const button = page.root!.shadowRoot!.querySelector<HTMLButtonElement>("button")!;
+    const clickSpy = jest.fn();
+    page.root!.addEventListener("ifxClick", clickSpy);
+
+    expect(button.hasAttribute("disabled")).toBe(false);
+    expect(button.getAttribute("tabindex")).toBe("0");
+    expect(button.getAttribute("aria-disabled")).toBe("true");
+    button.click();
+    button.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await page.waitForChanges();
+
+    expect(page.rootInstance.selected).toBe(false);
+    expect(clickSpy).not.toHaveBeenCalled();
+  });
+
+  it("adds safe rel values for blank action targets", async () => {
+    const page = await newSpecPage({
+      components: [Chip, MockInfineonIconStencil, MockInfineonIndicator],
+      html: `<ifx-chip placeholder="Visit Infineon" href="https://www.infineon.com/" target="_blank"></ifx-chip>`,
+    });
+
+    expect(
+      page.root!.shadowRoot!.querySelector<HTMLAnchorElement>("a")!.getAttribute("rel"),
+    ).toBe("noopener noreferrer");
   });
 
   it("should render with small size", async () => {
@@ -71,7 +148,7 @@ describe("ifx-chip", () => {
   it("should render in readOnly mode", async () => {
     const { root } = await newSpecPage({
       components: [Chip, MockInfineonIconStencil, MockInfineonIndicator],
-      html: `<ifx-chip placeholder="Select an option" read-only="true"></ifx-chip>`,
+      html: `<ifx-chip placeholder="Select an option" read-only="true"><ifx-chip-item value="option1">Option 1</ifx-chip-item></ifx-chip>`,
     });
 
     const wrapper = root.shadowRoot.querySelector(".chip__wrapper");
@@ -88,7 +165,7 @@ describe("ifx-chip", () => {
         MockInfineonIconStencil,
         MockInfineonIndicator,
       ],
-      html: `<ifx-chip placeholder="Select an option" value="option1"></ifx-chip>`,
+      html: `<ifx-chip placeholder="Select an option" value="option1"><ifx-chip-item value="option1">Option 1</ifx-chip-item></ifx-chip>`,
     });
 
     const chip = page.rootInstance;
@@ -107,7 +184,7 @@ describe("ifx-chip", () => {
         MockInfineonIconStencil,
         MockInfineonIndicator,
       ],
-      html: `<ifx-chip placeholder="Select options" variant="multi"></ifx-chip>`,
+      html: `<ifx-chip placeholder="Select options" variant="multi"><ifx-chip-item value="option1">Option 1</ifx-chip-item><ifx-chip-item value="option2">Option 2</ifx-chip-item></ifx-chip>`,
     });
 
     // Set value prop programmatically
@@ -268,7 +345,7 @@ describe("ifx-chip", () => {
     const selectedOptions = page.root.shadowRoot.querySelector(
       ".label__selected-options",
     );
-    expect(selectedOptions.textContent.trim()).toBe("option1, option2");
+    expect(selectedOptions.textContent.trim()).toBe("Option 1, Option 2");
     // Add a third option
     chip.updateSelectedOptions(
       new CustomEvent("ifxChipItemSelect", {
@@ -286,7 +363,7 @@ describe("ifx-chip", () => {
 
     // UI should still show just first two options and indicator appears
     expect(chip.selectedOptions.length).toBe(3);
-    expect(selectedOptions.textContent.trim()).toBe("option1, option2");
+    expect(selectedOptions.textContent.trim()).toBe("Option 1, Option 2");
     const indicator = page.root.shadowRoot.querySelector("ifx-indicator");
     expect(indicator).not.toBeNull();
     expect(indicator.getAttribute("number")).toBe("1"); // Shows 1 more item
@@ -409,7 +486,7 @@ describe("ifx-chip", () => {
         MockInfineonIconStencil,
         MockInfineonIndicator,
       ],
-      html: `<ifx-chip placeholder="Select options"></ifx-chip>`,
+      html: `<ifx-chip placeholder="Select options"><ifx-chip-item value="option1">Option 1</ifx-chip-item><ifx-chip-item value="option2">Option 2</ifx-chip-item><ifx-chip-item value="option3">Option 3</ifx-chip-item></ifx-chip>`,
     });
 
     const chip = page.rootInstance;

@@ -1,9 +1,14 @@
 <script setup lang="ts">
 
-import { IfxChip, IfxChipItem } from '@infineon/infineon-design-system-vue';
+import { IfxChip, IfxChipItem } from '@infineon/design-system-vue';
 
 const handleChange = (event: CustomEvent) => {
   console.log('ifxChange:', event);
+  // Add your handler logic here
+};
+
+const handleClick = (event: CustomEvent) => {
+  console.log('ifxClick:', event);
   // Add your handler logic here
 };
 
@@ -15,6 +20,11 @@ const handleChipItemSelect = (event: CustomEvent) => {
 const codeString = `<script setup lang="ts">
 const handleChange = (event: CustomEvent) => {
   console.log('ifxChange:', event);
+  // Add your handler logic here
+};
+
+const handleClick = (event: CustomEvent) => {
+  console.log('ifxClick:', event);
   // Add your handler logic here
 };
 
@@ -33,13 +43,18 @@ ${'</'}script>
       theme="outlined"
       icon=""
       aria-label="Chip"
+      href=""
+      target="_blank"
       :read-only="false"
+      :selected="false"
       value="Item Value"
       :disabled="false"
-      :hide-dropdown-icon="false">
+      :hide-dropdown-icon="false"
+      :selectable="true"
+      @ifxChange="handleChange"
+      @ifxClick="handleClick">
       <ifx-chip-item
         value="Item Value 1"
-        @ifxChange="handleChange"
         @ifxChipItemSelect="handleChipItemSelect">
         Item Label 1
       </ifx-chip-item>
@@ -67,13 +82,18 @@ ${'</'}template>`;
       theme="outlined"
       icon=""
       aria-label="Chip"
+      href=""
+      target="_blank"
       :read-only="false"
+      :selected="false"
       value="Item Value"
       :disabled="false"
-      :hide-dropdown-icon="false">
+      :hide-dropdown-icon="false"
+      :selectable="true"
+      @ifxChange="handleChange"
+      @ifxClick="handleClick">
       <ifx-chip-item
         value="Item Value 1"
-        @ifxChange="handleChange"
         @ifxChipItemSelect="handleChipItemSelect">
         Item Label 1
       </ifx-chip-item>

@@ -1,8 +1,13 @@
-import { IfxChip, IfxChipItem } from '@infineon/infineon-design-system-react';
+import { IfxChip, IfxChipItem } from '@infineon/design-system-react';
 
 export function IfxChipExample() {
   const handleChange = (event: CustomEvent) => {
     console.log('ifxChange:', event);
+    // Add your handler logic here
+  };
+
+  const handleClick = (event: CustomEvent) => {
+    console.log('ifxClick:', event);
     // Add your handler logic here
   };
 
@@ -20,11 +25,16 @@ export function IfxChipExample() {
         theme="outlined"
         icon=""
         ariaLabel="Chip"
+        href=""
+        target="_blank"
         readOnly={false}
+        selected={false}
         value="Item Value"
         disabled={false}
         hideDropdownIcon={false}
-        onIfxChange={handleChange}>
+        selectable={true}
+        onIfxChange={handleChange}
+        onIfxClick={handleClick}>
         <IfxChipItem
           value="Item Value 1"
           onIfxChipItemSelect={handleChipItemSelect}>
@@ -48,11 +58,16 @@ export function IfxChipExample() {
   );
 }
 
-const codeString = `import { IfxChip, IfxChipItem } from '@infineon/infineon-design-system-react';
+const codeString = `import { IfxChip, IfxChipItem } from '@infineon/design-system-react';
 
 export function IfxChipExample() {
   const handleChange = (event: CustomEvent) => {
     console.log('ifxChange:', event);
+    // Add your handler logic here
+  };
+
+  const handleClick = (event: CustomEvent) => {
+    console.log('ifxClick:', event);
     // Add your handler logic here
   };
 
@@ -69,11 +84,16 @@ export function IfxChipExample() {
         theme="outlined"
         icon=""
         ariaLabel="Chip"
+        href=""
+        target="_blank"
         readOnly={false}
+        selected={false}
         value="Item Value"
         disabled={false}
         hideDropdownIcon={false}
-        onIfxChange={handleChange}>
+        selectable={true}
+        onIfxChange={handleChange}
+        onIfxClick={handleClick}>
         <IfxChipItem
           value="Item Value 1"
           onIfxChipItemSelect={handleChipItemSelect}>

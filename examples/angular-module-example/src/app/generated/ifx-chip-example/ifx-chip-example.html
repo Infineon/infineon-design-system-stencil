@@ -5,13 +5,18 @@
     theme="outlined"
     icon=""
     aria-label="Chip"
+    href=""
+    target="_blank"
     [readOnly]="false"
+    [selected]="false"
     value="Item Value"
     [disabled]="false"
-    [hideDropdownIcon]="false">
+    [hideDropdownIcon]="false"
+    [selectable]="true"
+    (ifxChange)="handleChange($any($event))"
+    (ifxClick)="handleClick($any($event))">
     <ifx-chip-item
       value="Item Value 1"
-      (ifxChange)="handleChange($any($event))"
       (ifxChipItemSelect)="handleChipItemSelect($any($event))">Item Label 1</ifx-chip-item>
     <ifx-chip-item value="Item Value 2">Item Label 2</ifx-chip-item>
     <ifx-chip-item value="Item Value 3">Item Label 3</ifx-chip-item>
