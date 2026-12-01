@@ -18,7 +18,6 @@ module.exports = function rc() {
 			],
 			"released",
 			[
-				"auto-plugin-webex",
 				{
 					threshold: "patch",
 					message:

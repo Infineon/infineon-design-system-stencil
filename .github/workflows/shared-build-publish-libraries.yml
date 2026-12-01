@@ -101,8 +101,6 @@ jobs:
         id: publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          WEBEX_TOKEN: ${{ secrets.WEBEX_TOKEN }}
-          WEBEX_ROOM_ID: ${{ secrets.WEBEX_ROOM_ID }}
         run: |
           auto_dry_run() {
             local cmd=$1
@@ -154,3 +152,39 @@ jobs:
           echo "version=$LATEST_VERSION" >> $GITHUB_OUTPUT
           echo "published=false" >> $GITHUB_OUTPUT
           echo "Resolved latest version: $LATEST_VERSION"
+      - name: Notify Microsoft Teams
+        if: steps.publish.outputs.published == 'true' && github.event_name != 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TENANT_ID: ${{ secrets.TEAMS_TENANT_ID }}
+          CLIENT_ID: ${{ secrets.TEAMS_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.TEAMS_CLIENT_SECRET }}
+          TEAMS_USERNAME: ${{ secrets.TEAMS_USERNAME }}
+          TEAMS_PASSWORD: ${{ secrets.TEAMS_PASSWORD }}
+          TEAM_ID: ${{ secrets.TEAMS_TEAM_ID }}
+          CHANNEL_ID: ${{ secrets.TEAMS_CHANNEL_ID }}
+          VERSION: ${{ steps.publish.outputs.version }}
+        run: |
+          TAG="v${VERSION}"
+          RELEASE_URL=$(gh release view "$TAG" --json url -q .url)
+          NOTES=$(gh release view "$TAG" --json body -q .body | head -c 3000)
+
+          TOKEN=$(curl -sf -X POST "https://login.microsoftonline.com/$TENANT_ID/oauth2/v2.0/token" \
+            -d grant_type=password \
+            -d client_id="$CLIENT_ID" \
+            --data-urlencode client_secret="$CLIENT_SECRET" \
+            --data-urlencode username="$TEAMS_USERNAME" \
+            --data-urlencode password="$TEAMS_PASSWORD" \
+            -d scope="https://graph.microsoft.com/.default" | jq -r .access_token)
+          echo "::add-mask::$TOKEN"
+
+          jq -n --arg v "$VERSION" --arg url "$RELEASE_URL" --arg notes "$NOTES" '{
+            body: {
+              contentType: "html",
+              content: "<h3>🚀 VERSION UPDATE: \($v)</h3><p><a href=\"\($url)\">View release</a></p><p>\($notes | @html | gsub("\n"; "<br>"))</p>"
+            }
+          }' | curl -sf -X POST \
+                "https://graph.microsoft.com/v1.0/teams/$TEAM_ID/channels/$CHANNEL_ID/messages" \
+                -H "Authorization: Bearer $TOKEN" \
+                -H "Content-Type: application/json" -d @-
