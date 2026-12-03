@@ -278,7 +278,7 @@ export declare interface IfxBreadcrumbItemLabel extends Components.IfxBreadcrumb
 
 
 @ProxyCmp({
-  inputs: ['ariaLabelText', 'disabled', 'fullWidth', 'href', 'size', 'target', 'theme', 'type', 'variant'],
+  inputs: ['ariaLabelText', 'disabled', 'download', 'fullWidth', 'href', 'size', 'target', 'theme', 'type', 'variant'],
   methods: ['setFocus']
 })
 @Component({
@@ -286,7 +286,7 @@ export declare interface IfxBreadcrumbItemLabel extends Components.IfxBreadcrumb
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['ariaLabelText', 'disabled', 'fullWidth', 'href', 'size', 'target', 'theme', 'type', 'variant'],
+  inputs: ['ariaLabelText', 'disabled', 'download', 'fullWidth', 'href', 'size', 'target', 'theme', 'type', 'variant'],
   standalone: false
 })
 export class IfxButton {

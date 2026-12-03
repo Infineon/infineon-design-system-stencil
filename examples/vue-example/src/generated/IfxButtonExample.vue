@@ -14,9 +14,10 @@ ${'</'}script>
       size="m"
       target="_blank"
       theme="default"
+      download=""
+      href=""
       :full-width="false"
-      :disabled="false"
-      :href="false">
+      :disabled="false">
       Button
     </ifx-button>
   </div>
@@ -33,9 +34,10 @@ ${'</'}template>`;
       size="m"
       target="_blank"
       theme="default"
+      download=""
+      href=""
       :full-width="false"
-      :disabled="false"
-      :href="false">
+      :disabled="false">
       Button
     </ifx-button>
     <details class="code-details">
