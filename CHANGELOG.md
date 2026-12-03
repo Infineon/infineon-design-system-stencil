@@ -1,3 +1,15 @@
+# v42.4.7 (Thu Dec 03 2026)
+
+#### 🐛 Bug Fix
+
+- Adds release messages to Teams channel [#2632](https://github.com/Infineon/infineon-design-system-stencil/pull/2632) ([@tishoyanchev](https://github.com/tishoyanchev))
+
+#### Authors: 1
+
+- Tisho Yanchev ([@tishoyanchev](https://github.com/tishoyanchev))
+
+---
+
 # v42.4.6 (Thu Nov 26 2026)
 
 #### 🐛 Bug Fix
