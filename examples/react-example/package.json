@@ -1,7 +1,7 @@
 {
 	"name": "react-example",
 	"private": true,
-	"version": "42.4.6",
+	"version": "42.4.7",
 	"type": "module",
 	"scripts": {
 		"dev": "wireit",
