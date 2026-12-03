@@ -34,9 +34,6 @@ importers:
       auto:
         specifier: ^11.3.0
         version: 11.3.6(@types/node@25.9.9)(encoding@0.1.14)(typescript@5.9.3)
-      auto-plugin-webex:
-        specifier: ^1.2.0
-        version: 1.2.0(@types/node@25.9.9)(encoding@0.1.14)(typescript@5.9.3)
       cpy-cli:
         specifier: ^7.0.0
         version: 7.0.0
@@ -4583,9 +4580,6 @@ packages:
   author-regex@1.0.0:
     resolution: {integrity: sha512-KbWgR8wOYRAPekEmMXrYYdc7BRyhn2Ftk7KWfMUnQ43hFdojWEFRxhhRUm3/OFEdPa1r0KAvTTg9YQK57xTe0g==}
     engines: {node: '>=0.8'}
-
-  auto-plugin-webex@1.2.0:
-    resolution: {integrity: sha512-2W0Sl8c0Jj9ODkA2FbkfvpRZmzfoE+LlkXmpIicGQv/8TWlPJFk5glkyUWtbImwRjhGGV7CfLo/R/yeEhQcZSw==}
 
   auto@11.3.6:
     resolution: {integrity: sha512-Db13X4WVNPzPtWKSoiOzhfW2g3zNUTDR1X3wkQPdIW21xtajwm5Taqg3BXWR2u7/45W0bU+6YykVgioNRwrwIw==}
@@ -14328,22 +14322,6 @@ snapshots:
   asynckit@0.4.0: {}
 
   author-regex@1.0.0: {}
-
-  auto-plugin-webex@1.2.0(@types/node@25.9.9)(encoding@0.1.14)(typescript@5.9.3):
-    dependencies:
-      '@auto-it/core': 11.3.6(@types/node@25.9.9)(encoding@0.1.14)(typescript@5.9.3)
-      endent: 2.1.0
-      fp-ts: 2.16.11
-      io-ts: 2.2.22(fp-ts@2.16.11)
-      semver: 7.8.6
-      tslib: 2.1.0
-    transitivePeerDependencies:
-      - '@swc/core'
-      - '@swc/wasm'
-      - '@types/node'
-      - encoding
-      - supports-color
-      - typescript
 
   auto@11.3.6(@types/node@25.9.9)(encoding@0.1.14)(typescript@5.9.3):
     dependencies:

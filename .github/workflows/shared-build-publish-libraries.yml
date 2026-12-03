@@ -101,8 +101,6 @@ jobs:
         id: publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          WEBEX_TOKEN: ${{ secrets.WEBEX_TOKEN }}
-          WEBEX_ROOM_ID: ${{ secrets.WEBEX_ROOM_ID }}
         run: |
           auto_dry_run() {
             local cmd=$1
