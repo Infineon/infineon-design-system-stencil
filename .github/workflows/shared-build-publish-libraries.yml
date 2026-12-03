@@ -172,6 +172,10 @@ jobs:
           RELEASE_URL=$(gh release view "$TAG" --json url -q .url)
           NOTES=$(gh release view "$TAG" --json body -q .body | head -c 3000)
 
+          # Convert Markdown to HTML (falls back to escaped plain text if the call fails)
+          NOTES_HTML=$(gh api markdown -f text="$NOTES" -f mode=gfm -f context="$GITHUB_REPOSITORY" 2>/dev/null) \
+            || NOTES_HTML="<pre>$(printf '%s' "$NOTES" | jq -Rrs @html)</pre>"
+
           TOKEN=$(curl -sf -X POST "https://login.microsoftonline.com/$TENANT_ID/oauth2/v2.0/token" \
             -d grant_type=password \
             -d client_id="$CLIENT_ID" \
@@ -181,10 +185,10 @@ jobs:
             -d scope="https://graph.microsoft.com/.default" | jq -r .access_token)
           echo "::add-mask::$TOKEN"
 
-          jq -n --arg v "$VERSION" --arg url "$RELEASE_URL" --arg notes "$NOTES" '{
+          jq -n --arg v "$VERSION" --arg url "$RELEASE_URL" --arg notes "$NOTES_HTML" '{
             body: {
               contentType: "html",
-              content: "<h3>🚀 VERSION UPDATE: \($v)</h3><p><a href=\"\($url)\">View release</a></p><p>\($notes | @html | gsub("\n"; "<br>"))</p>"
+              content: "<h3>🚀 VERSION UPDATE: \($v)</h3><p><a href=\"\($url)\">View release</a></p>\($notes)"
             }
           }' | curl -sf -X POST \
                 "https://graph.microsoft.com/v1.0/teams/$TEAM_ID/channels/$CHANNEL_ID/messages" \
