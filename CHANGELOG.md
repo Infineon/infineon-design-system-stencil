@@ -1,3 +1,15 @@
+# v42.5.0 (Thu Dec 03 2026)
+
+#### 🚀 Enhancement
+
+- Implements append-to-body prop to Single and Multi-select components to prevent menu from getting clipped inside overflow-constrained containers [#2629](https://github.com/Infineon/infineon-design-system-stencil/pull/2629) ([@tishoyanchev](https://github.com/tishoyanchev))
+
+#### Authors: 1
+
+- Tisho Yanchev ([@tishoyanchev](https://github.com/tishoyanchev))
+
+---
+
 # v42.4.7 (Thu Dec 03 2026)
 
 #### 🐛 Bug Fix
