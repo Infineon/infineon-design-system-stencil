@@ -1,3 +1,16 @@
+# v42.6.0 (Fri Dec 04 2026)
+
+#### 🚀 Enhancement
+
+- Button: implement download prop [#2638](https://github.com/Infineon/infineon-design-system-stencil/pull/2638) ([@joaoaraujo-pt](https://github.com/joaoaraujo-pt) [@tishoyanchev](https://github.com/tishoyanchev))
+
+#### Authors: 2
+
+- João Araújo ([@joaoaraujo-pt](https://github.com/joaoaraujo-pt))
+- Tisho Yanchev ([@tishoyanchev](https://github.com/tishoyanchev))
+
+---
+
 # v42.5.0 (Thu Dec 03 2026)
 
 #### 🚀 Enhancement
