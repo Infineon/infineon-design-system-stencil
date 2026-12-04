@@ -1,0 +1,41 @@
+name: Approved issue comment
+
+on:
+  issues:
+    types: [labeled]
+
+jobs:
+  comment-on-approval:
+    if: github.event.label.name == 'approved'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Write approval comment
+        run: |
+          node <<'NODE' > approval-comment.md
+          const fs = require('fs');
+          const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+          const issue = event.issue;
+          const labels = (issue.labels || []).map(label => label.name);
+
+          // Estimates shown to the requester; keyed by the repository's priority labels.
+          const timeframes = {
+            'High Priority': 'within the next 2 weeks',
+            'Mid Priority': 'within the next 1-2 months',
+            'Low Priority': 'when capacity allows, which may take a few months',
+          };
+          const priority = Object.keys(timeframes).find(name => labels.includes(name));
+          const estimate = priority
+            ? `It is marked as **${priority}**, so we aim to work on it ${timeframes[priority]}.`
+            : 'We will add a priority soon and share an estimated timeframe then.';
+
+          console.log(`Hi @${issue.user.login}, thanks for your request! It has been approved and added to our backlog.\n\n${estimate}`);
+          NODE
+
+      - name: Post comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: gh issue comment "$ISSUE_NUMBER" --body-file approval-comment.md
