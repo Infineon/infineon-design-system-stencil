@@ -172,6 +172,9 @@ jobs:
           RELEASE_URL=$(gh release view "$TAG" --json url -q .url)
           NOTES=$(gh release view "$TAG" --json body -q .body | head -c 3000)
 
+          # Remove "([@user](url))" from changelog entries, but keep it in the Authors section
+          NOTES=$(printf '%s\n' "$NOTES" | sed -E '/^#+ Authors/,$!s/ \((\[@[^]]+\]\([^)]*\)(, )?)+\)//g')
+
           # Convert Markdown to HTML (falls back to escaped plain text if the call fails)
           NOTES_HTML=$(gh api markdown -f text="$NOTES" -f mode=gfm -f context="$GITHUB_REPOSITORY" 2>/dev/null) \
             || NOTES_HTML="<pre>$(printf '%s' "$NOTES" | jq -Rrs @html)</pre>"
@@ -188,7 +191,7 @@ jobs:
           jq -n --arg v "$VERSION" --arg url "$RELEASE_URL" --arg notes "$NOTES_HTML" '{
             body: {
               contentType: "html",
-              content: "<h3>🚀 VERSION UPDATE: \($v)</h3><p><a href=\"\($url)\">View release</a></p>\($notes)"
+              content: "<h3>🚀 VERSION UPDATE: <a href=\"\($url)\">\($v)</a></h3>\($notes)"
             }
           }' | curl -sf -X POST \
                 "https://graph.microsoft.com/v1.0/teams/$TEAM_ID/channels/$CHANNEL_ID/messages" \
