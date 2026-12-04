@@ -189,6 +189,10 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
+          * Optional filename or download hint for the linked resource.
+         */
+        "download": string;
+        /**
           * If true, button stretches to fill the available width.
           * @default false
          */
@@ -4722,6 +4726,10 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * Optional filename or download hint for the linked resource.
+         */
+        "download"?: string;
+        /**
           * If true, button stretches to fill the available width.
           * @default false
          */
@@ -7746,6 +7754,7 @@ declare namespace LocalJSX {
         "type": "button" | "submit" | "reset";
         "fullWidth": boolean;
         "ariaLabelText": string | null;
+        "download": string;
     }
     interface IfxCardAttributes {
         "direction": "horizontal" | "vertical";

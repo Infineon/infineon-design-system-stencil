@@ -190,7 +190,8 @@ export const IfxButton: StencilVueComponent<JSX.IfxButton> = /*@__PURE__*/ defin
   'target',
   'type',
   'fullWidth',
-  'ariaLabelText'
+  'ariaLabelText',
+  'download'
 ]);
 
 
