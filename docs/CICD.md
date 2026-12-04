@@ -32,6 +32,7 @@ On push events, commits containing `ci skip` or `skip ci` skip the main pipeline
 | --- | --- |
 | [`.github/workflows/main.yml`](../.github/workflows/main.yml) | Top-level orchestration for PRs, `master`, preview deployment, production deployment, and notifications. |
 | [`.github/workflows/release-label-check.yml`](../.github/workflows/release-label-check.yml) | Verifies that a PR has a release label. |
+| [`.github/workflows/approved-issue-comment.yml`](../.github/workflows/approved-issue-comment.yml) | Comments on an issue once it has the `approved` label and a priority label, tagging the requester with an estimated timeframe. |
 | [`.github/workflows/shared-build-publish-libraries.yml`](../.github/workflows/shared-build-publish-libraries.yml) | Builds packages, regenerates derived artifacts, verifies consistency, and runs Auto release/canary publishing. |
 | [`.github/workflows/shared-build-storybook.yml`](../.github/workflows/shared-build-storybook.yml) | Builds Storybook using the selected published package version. |
 | [`.github/workflows/shared-build-example.yml`](../.github/workflows/shared-build-example.yml) | Builds one example application against published DDS packages. |
