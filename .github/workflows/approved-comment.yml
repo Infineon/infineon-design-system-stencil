@@ -27,11 +27,11 @@ jobs:
             const issue = context.payload.issue;
             const MARKER = '<!-- approved-priority-comment -->';
             // Skip issues opened by the team
-            const excludedUsers = ['tishoyanchev', 'SergejLust', joaoaraujo-pt, sofiacarvalho-ifx, bestcatarina].map(u => u.toLowerCase());
+            const excludedUsers = ['tishoyanchev', 'SergejLust', 'joaoaraujo-pt', 'sofiacarvalho-ifx', 'bestcatarina'].map(u => u.toLowerCase());
 
             const author = issue.user.login;
             if (
-              excludedUsers.includes(author.toLowerCase()))
+              excludedUsers.includes(author.toLowerCase())
             ) {
               core.info(`Issue opened by ${author}, skipping.`);
               return;
