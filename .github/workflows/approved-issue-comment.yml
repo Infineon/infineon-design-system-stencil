@@ -6,36 +6,56 @@ on:
 
 jobs:
   comment-on-approval:
-    if: github.event.label.name == 'approved'
+    # The estimate needs both labels, so whichever of them is added last triggers the comment.
+    if: >-
+      contains(github.event.issue.labels.*.name, 'approved') &&
+      (github.event.label.name == 'approved' || endsWith(github.event.label.name, ' Priority'))
     runs-on: ubuntu-latest
+    # Adding both labels at once fires two events; queueing them lets the second run see the first comment.
+    concurrency:
+      group: approved-issue-comment-${{ github.event.issue.number }}
+      cancel-in-progress: false
     permissions:
       issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
     steps:
-      - name: Write approval comment
+      - name: Post approval comment
         run: |
+          # Removing and re-adding a label, or changing the priority, must not post a second comment.
+          if gh issue view "$ISSUE_NUMBER" --json comments --jq '.comments[].body' | grep -qF '<!-- approved-issue-comment -->'; then
+            echo "Approval comment already posted."
+            exit 0
+          fi
+
           node <<'NODE' > approval-comment.md
           const fs = require('fs');
-          const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
-          const issue = event.issue;
-          const labels = (issue.labels || []).map(label => label.name);
+          const issue = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')).issue;
+          const labels = issue.labels.map(label => label.name);
 
-          // Estimates shown to the requester; keyed by the repository's priority labels.
+          // What the requester can expect for each of the repository's priority labels.
           const timeframes = {
             'High Priority': 'within the next 2 weeks',
             'Mid Priority': 'within the next 1-2 months',
             'Low Priority': 'when capacity allows, which may take a few months',
           };
           const priority = Object.keys(timeframes).find(name => labels.includes(name));
-          const estimate = priority
-            ? `It is marked as **${priority}**, so we aim to work on it ${timeframes[priority]}.`
-            : 'We will add a priority soon and share an estimated timeframe then.';
 
-          console.log(`Hi @${issue.user.login}, thanks for your request! It has been approved and added to our backlog.\n\n${estimate}`);
+          // No priority yet: stay silent, the priority label will trigger the comment later.
+          if (priority) {
+            console.log([
+              '<!-- approved-issue-comment -->',
+              `Hi @${issue.user.login}, thanks for your request! It has been approved and added to our backlog.`,
+              '',
+              `It is marked as **${priority}**, so we aim to work on it ${timeframes[priority]}.`,
+            ].join('\n'));
+          }
           NODE
 
-      - name: Post comment
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-        run: gh issue comment "$ISSUE_NUMBER" --body-file approval-comment.md
+          if [ ! -s approval-comment.md ]; then
+            echo "No priority label yet, waiting for one."
+            exit 0
+          fi
+          gh issue comment "$ISSUE_NUMBER" --body-file approval-comment.md
