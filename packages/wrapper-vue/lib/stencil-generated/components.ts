@@ -783,6 +783,7 @@ export const IfxSearchBar: StencilVueComponent<JSX.IfxSearchBar, JSX.IfxSearchBa
   'maxlength',
   'autocomplete',
   'showCloseButton',
+  'showDeleteIcon',
   'ifxInput',
   'ifxOpen'
 ], [

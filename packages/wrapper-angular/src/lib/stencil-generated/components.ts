@@ -1876,7 +1876,7 @@ export declare interface IfxRadioButtonGroup extends Components.IfxRadioButtonGr
 
 
 @ProxyCmp({
-  inputs: ['autocomplete', 'disabled', 'isOpen', 'maxlength', 'showCloseButton', 'value'],
+  inputs: ['autocomplete', 'disabled', 'isOpen', 'maxlength', 'showCloseButton', 'showDeleteIcon', 'value'],
   methods: ['open', 'close']
 })
 @Component({
@@ -1884,7 +1884,7 @@ export declare interface IfxRadioButtonGroup extends Components.IfxRadioButtonGr
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['autocomplete', 'disabled', 'isOpen', 'maxlength', 'showCloseButton', 'value'],
+  inputs: ['autocomplete', 'disabled', 'isOpen', 'maxlength', 'showCloseButton', 'showDeleteIcon', 'value'],
   outputs: ['ifxInput', 'ifxOpen'],
   standalone: false
 })
