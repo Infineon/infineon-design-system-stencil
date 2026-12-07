@@ -644,6 +644,9 @@ export const Grouped: any = {
 	render: (args: any) => html`
 		<ifx-multiselect
 			?disabled=${args.disabled}
+			?required=${args.required}
+			?read-only=${args.readOnly}
+			?error=${args.error}
 			label="KPIs"
 			placeholder="Select KPIs..."
 		>
@@ -680,6 +683,7 @@ const FlatTemplate = (args:any) => {
 	const template = html`<ifx-multiselect
   name='${args.name}'
 	?disabled=${args.disabled}
+	?required=${args.required}
 	?read-only=${args.readOnly}
 	?error=${args.error}
   caption='${args.caption}'
@@ -748,6 +752,7 @@ const SeparatorDefaultTemplate = (args:any) => {
   name='${args.name}'
 	?disabled=${args.disabled}
   ?required='${args.required}'
+  ?read-only=${args.readOnly}
   ?error='${args.error}'
   caption='${args.caption}'
   label='${args.label}'
@@ -883,7 +888,9 @@ const SeparatorSingleLevelTemplate = (args:any) => {
 	const template = html`<ifx-multiselect
       name='multiselect'
 	?disabled=${args.disabled}
-      ?error='false'
+      ?required=${args.required}
+      ?read-only=${args.readOnly}
+      ?error=${args.error}
       caption=''
       label='Single Level Selection'
       placeholder='Select options...'

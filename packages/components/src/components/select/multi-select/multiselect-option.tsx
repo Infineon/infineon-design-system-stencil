@@ -601,6 +601,7 @@ export class MultiselectOption {
 					aria-disabled={effectivelyDisabled ? "true" : "false"}
 					data-level={this.depth}
 					data-value={this.value}
+					tabIndex={effectivelyDisabled ? -1 : 0}
 				>
 					<div class="option-item" style={optionItemStyle}>
 						<div

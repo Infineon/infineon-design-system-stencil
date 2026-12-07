@@ -1036,12 +1036,17 @@ export class Multiselect {
 					return this.renderDisabledSelectedChip(option, option.value);
 				}
 				return (
-					<span class="ifx-multiselect-chip" key={option.value}>
+					<span class="ifx-multiselect-chip"
+						key={option.value}
+						role="group"
+						aria-label={label}
+						tabIndex={this.interactionsDisabled() ? -1 : 0}
+					>
 						<span class="ifx-multiselect-chip-label">{label}</span>
 						<button
 							type="button"
 							class="ifx-multiselect-chip-remove"
-							tabIndex={this.isEffectivelyDisabled() ? -1 : 0}
+							tabIndex={this.interactionsDisabled() ? -1 : 0}
 							disabled={this.isEffectivelyDisabled()}
 							aria-label={`Remove ${label}`}
 							onClick={
@@ -1286,7 +1291,8 @@ export class Multiselect {
 					)}
 					<div class="ifx-multiselect-icon-container">
 						{/* Clear Button - will show only if there's a selection */}
-						{this.persistentSelectedOptions.length > 0 && (
+						{this.persistentSelectedOptions.length > 0 &&
+							!this.isEffectivelyDisabled() && (
 							<button
 								type="button"
 								class={`ifx-clear-button ${!this.showClearButton ? "hide" : ""}`}
@@ -1298,28 +1304,32 @@ export class Multiselect {
 								<ifx-icon icon="cRemove16"></ifx-icon>
 							</button>
 						)}
-						<div
+						<button
+							type="button"
 							class="icon-wrapper-up"
-							onClick={
-								this.interactionsDisabled()
-									? undefined
-									: () => this.toggleDropdown()
-							}
+							aria-label={this.ariaToggleLabel}
+							tabIndex={this.interactionsDisabled()
+									? -1
+									: 0}
+							disabled={this.interactionsDisabled()}
+							onClick={() => this.toggleDropdown()}
 						>
 							<ifx-icon key="icon-up" icon="chevron-up-16"></ifx-icon>
-						</div>
-						<div
+						</button>
+						<button
+							type="button"
 							class="icon-wrapper-down"
-							onClick={
-								this.interactionsDisabled()
-									? undefined
-									: () => this.toggleDropdown()
-							}
+							aria-label={this.ariaToggleLabel}
+							tabIndex={this.interactionsDisabled()
+									? -1
+									: 0}
+							disabled={this.interactionsDisabled()}
+							onClick={() => this.toggleDropdown()}
 						>
 							<ifx-icon key="icon-down" icon="chevron-down-16"></ifx-icon>
+						</button>
 						</div>
 					</div>
-				</div>
 				{this.caption && (
 					<div class={`multi__select-caption ${stateClass}`}>
 						{this.caption}

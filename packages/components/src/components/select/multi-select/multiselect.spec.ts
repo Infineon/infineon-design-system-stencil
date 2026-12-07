@@ -70,6 +70,48 @@ describe("ifx-multiselect", () => {
 		expect(page.root.getAttribute("placeholder")).toBe("Select options...");
 	});
 
+	it("provides keyboard focus targets for chips, options, clearing, and toggle", async () => {
+		const page = await newSpecPage({
+			components: [Multiselect, MultiselectOption],
+			html: `
+				<ifx-multiselect show-search="false" show-select-all="false" show-expand-collapse="false">
+					<ifx-multiselect-option value="option">Option</ifx-multiselect-option>
+				</ifx-multiselect>
+			`,
+		});
+		const component = page.rootInstance as any;
+		component.persistentSelectedOptions = [
+			{ value: "selected-one", label: "Selected one", selected: true },
+			{ value: "selected-two", label: "Selected two", selected: true },
+		];
+		component.visibleSelectedCount = 1;
+		component.dropdownOpen = true;
+		await page.waitForChanges();
+
+		const root = page.root!;
+		const shadowRoot = root.shadowRoot!;
+		const expectTabIndex = (element: Element | null) => {
+			expect(element?.getAttribute("tabindex")).toBe("0");
+		};
+
+		expectTabIndex(shadowRoot.querySelector(".ifx-multiselect-wrapper"));
+		expectTabIndex(shadowRoot.querySelector(".ifx-multiselect-chip"));
+		expectTabIndex(shadowRoot.querySelector(".ifx-multiselect-chip-remove"));
+		expectTabIndex(shadowRoot.querySelector(".ifx-multiselect-indicator"));
+		expectTabIndex(
+			root
+				.querySelector("ifx-multiselect-option")
+				?.shadowRoot?.querySelector('[role="option"]') ?? null,
+		);
+		expectTabIndex(shadowRoot.querySelector(".ifx-clear-button"));
+		expect(
+			shadowRoot
+				.querySelector(".icon-wrapper-down")
+				?.getAttribute("aria-label"),
+		).toBe("Toggle dropdown");
+		expectTabIndex(shadowRoot.querySelector(".icon-wrapper-down"));
+	});
+
 	it("handles different sizes", async () => {
 		const page = await newSpecPage({
 			components: [Multiselect],
@@ -114,10 +156,7 @@ describe("ifx-multiselect", () => {
 		page.root.disabled = true;
 		await page.waitForChanges();
 		const selectedChip = page.root.shadowRoot.querySelector("ifx-chip");
-		const clearButton = page.root.shadowRoot.querySelector(
-			".ifx-clear-button",
-		) as HTMLButtonElement;
-
+		expect(page.root.shadowRoot.querySelector(".ifx-clear-button")).toBeNull();
 		const wrapper = page.root.shadowRoot.querySelector(
 			".ifx-multiselect-wrapper",
 		) as HTMLElement;
@@ -132,7 +171,6 @@ describe("ifx-multiselect", () => {
 		selectedChip.shadowRoot
 			.querySelector(".wrapper__unselect-button")
 			.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-		clearButton.dispatchEvent(new MouseEvent("click", { bubbles: true }));
 
 		component.selectAll();
 		component.expandAll();
@@ -243,10 +281,13 @@ describe("ifx-multiselect", () => {
 	it("should handle required state", async () => {
 		const page = await newSpecPage({
 			components: [Multiselect],
-			html: `<ifx-multiselect required></ifx-multiselect>`,
+			html: `<ifx-multiselect required label="Required field"></ifx-multiselect>`,
 		});
 
 		expect(page.root.hasAttribute("required")).toBe(true);
+		expect(page.root?.shadowRoot?.querySelector(".required")?.textContent).toBe(
+			"*",
+		);
 	});
 
 	it("recognizes grouped options as root options", async () => {
@@ -691,6 +732,10 @@ describe("ifx-multiselect", () => {
 		const indicator = page.root.shadowRoot.querySelector(
 			".ifx-multiselect-indicator[role='button']",
 		);
+		expect(page.root.shadowRoot.querySelector(".ifx-clear-button")).toBeNull();
+		expect(
+			page.root.shadowRoot.querySelector(".icon-wrapper-down"),
+		).not.toBeNull();
 		expect(indicator.classList.contains("disabled")).toBe(true);
 		expect(indicator.getAttribute("aria-disabled")).toBe("true");
 		expect(indicator.getAttribute("tabindex")).toBe("-1");
@@ -699,7 +744,7 @@ describe("ifx-multiselect", () => {
 			"utf8",
 		);
 		expect(multiselectStyles).toMatch(
-			/\.ifx-multiselect-indicator\s*\{[\s\S]*?&\.disabled\s*\{[\s\S]*?background-color:\s*tokens\.\$ifxColorEngineering300;[\s\S]*?pointer-events:\s*none;/,
+			/\.ifx-multiselect-indicator\s*\{[\s\S]*?&\.disabled\s*\{[\s\S]*?background-color:\s*tokens\.\$ifxColorEngineering200;[\s\S]*?color:\s*tokens\.\$ifxColorEngineering300;[\s\S]*?pointer-events:\s*none;/,
 		);
 	});
 });

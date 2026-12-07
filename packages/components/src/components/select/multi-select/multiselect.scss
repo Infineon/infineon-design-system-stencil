@@ -23,22 +23,37 @@
     }
 
     & .ifx-label-wrapper {
-      color: tokens.$ifxColorEngineering300;
+      color: tokens.$ifxColorBaseBlack;
     }
 
     & .ifx-multiselect-wrapper {
       background: tokens.$ifxColorEngineering300;
-      color: tokens.$ifxColorBaseWhite;
-      border-color: tokens.$ifxColorEngineering300;
+      color: tokens.$ifxColorBaseBlack;
+      border-color: tokens.$ifxColorBaseWhite;
       cursor: default;
       -webkit-user-select: none;
       -ms-user-select: none;
       user-select: none;
+
+      .ifx-multiselect-icon-container {
+        color: tokens.$ifxColorBaseWhite;
+    }
+  }
+
+    .ifx-multiselect-input ifx-chip.ifx-multiselect-chip::part(label-wrapper) {
+      background-color: tokens.$ifxColorEngineering200;
+      color: tokens.$ifxColorEngineering300;
     }
   }
 
   &.readOnly {
     cursor: text;
+
+    .ifx-label-wrapper,
+
+    .ifx-multiselect-wrapper {
+      color: tokens.$ifxColorBaseBlack;
+    }
 
     .ifx-multiselect-wrapper {
       border: none;
@@ -54,13 +69,47 @@
 
       .icon-wrapper-down,
       .icon-wrapper-up {
-        color: tokens.$ifxColorEngineering300;
+        display: none;
       }
+
+      .ifx-multiselect-input.placeholder {
+        color: tokens.$ifxColorBaseBlack;
+      }
+    }
+
+    .ifx-multiselect-chip {
+      border: tokens.$ifxBorderWidth12 solid tokens.$ifxColorEngineering400;
+      background-color: tokens.$ifxColorBaseWhite;
+      color: tokens.$ifxColorBaseBlack;
+  }
+
+    .ifx-multiselect-chip-remove {
+      display: none;
+    }
+
+    .ifx-multiselect-indicator {
+      width: auto;
+      height: tokens.$ifxSize350;
+      padding: tokens.$ifxSpace50 tokens.$ifxSpace100;
+      border: tokens.$ifxBorderWidth12 solid tokens.$ifxColorEngineering400;
+      border-radius: tokens.$ifxBorderRadiusRound;
+      background-color: tokens.$ifxColorBaseWhite;
+      color: tokens.$ifxColorBaseBlack;
     }
   }
 
   &:not(.readOnly):not(.disabled):hover {
     cursor: pointer;
+  }
+
+  &.error
+
+  .ifx-label-wrapper {
+    color: tokens.$ifxColorRed500;
+  }
+
+  &.error:hover .ifx-label-wrapper {
+    color: tokens.$ifxColorRed600;
   }
 
   .ifx-label-wrapper {
@@ -73,6 +122,7 @@
 
     & .required {
       margin-left: tokens.$ifxSpace50;
+      color: tokens.$ifxColorEngineering500;
 
       &.error {
         color: tokens.$ifxColorRed500;
@@ -96,7 +146,7 @@
     }
 
     &.disabled {
-      color: tokens.$ifxColorEngineering300;
+      color: tokens.$ifxColorEngineering500;
     }
   }
 
@@ -148,6 +198,7 @@
         align-items: center;
         justify-content: center;
         padding-left: tokens.$ifxSpace100;
+        color: tokens.$ifxColorOcean500;
       }
 
       & .icon-wrapper-down {
@@ -164,6 +215,31 @@
       align-items: center;
       justify-content: center;
       padding-left: tokens.$ifxSpace100;
+    }
+
+    & .icon-wrapper-up,
+    & .icon-wrapper-down {
+      flex: 0 0 tokens.$ifxSize300;
+      width: tokens.$ifxSize300;
+      height: tokens.$ifxSize300;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+
+      &:focus-visible {
+        outline: none;
+        border: 2px solid tokens.$ifxColorOcean500;
+        border-radius: tokens.$ifxBorderRadiusRound;
+        background: tokens.$ifxColorBaseWhite;
+      }
+
+      &:disabled {
+        cursor: default;
+      }
     }
 
     &.is-flipped {
@@ -188,7 +264,7 @@
       min-width: 0;
       position: relative;
       white-space: normal;
-      overflow: hidden;
+      overflow: visible;
       text-overflow: clip;
     }
 
@@ -235,7 +311,13 @@
     line-height: var(--ifx-line-height-xs); /* 133.333% */
     letter-spacing: var(--ifx-letter-spacing-default);
     height: tokens.$ifxSize350;
+
+    &:focus-visible {
+      outline: 2px solid tokens.$ifxColorOcean500;
+      outline-offset: 2px;
+      border-radius: tokens.$ifxBorderRadiusRound;
     
+  }
   }
 
   .ifx-multiselect-chip-label {
@@ -268,8 +350,8 @@
 
     &:focus-visible {
       outline: 2px solid tokens.$ifxColorOcean500;
-      outline-offset: 1px;
-      border-radius: 2px;
+      outline-offset: 2px;
+      border-radius: 50%;
     }
   }
 
@@ -293,8 +375,14 @@
     font-weight: 600;
     line-height: 16px; /* 114.286% */
 
+    &:focus-visible {
+      outline: 2px solid tokens.$ifxColorOcean500;
+      outline-offset: 2px;
+    }
+
     &.disabled {
-      background-color: tokens.$ifxColorEngineering300;
+      background-color: tokens.$ifxColorEngineering200;
+      color: tokens.$ifxColorEngineering300;
       cursor: default;
       pointer-events: none;
     }
@@ -324,17 +412,23 @@
   .ifx-clear-button {
     display: flex;
     align-items: center;
+    justify-content: center;
+    flex: 0 0 tokens.$ifxSize300;
+    width: tokens.$ifxSize300;
+    height: tokens.$ifxSize300;
     padding: 0;
     border: 0;
-    outline: 1px solid transparent;
+    border-radius: 50%;
     background: transparent;
     color: inherit;
     font: inherit;
     cursor: pointer;
 
     &:focus-visible {
+      outline: none;
       border: 2px solid tokens.$ifxColorOcean500;
-      outline-offset: 1px;
+      border-radius: tokens.$ifxBorderRadiusRound;
+      background: tokens.$ifxColorBaseWhite;
     }
 
     &.hide {
@@ -362,6 +456,13 @@
   &:not(.readOnly):not(.disabled)
     .ifx-multiselect-wrapper:hover:not(.active, :focus) {
     border-color: tokens.$ifxColorEngineering500;
+  }
+
+  &.error:not(.readOnly):not(.disabled) {
+    .ifx-label-wrapper:hover + .ifx-multiselect-wrapper:not(.active, :focus),
+    .ifx-multiselect-wrapper:hover:not(.active, :focus) {
+      border-color: tokens.$ifxColorRed700;
+}
   }
 }
 
