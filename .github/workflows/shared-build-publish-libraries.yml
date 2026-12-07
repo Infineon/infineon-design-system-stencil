@@ -154,3 +154,46 @@ jobs:
           echo "version=$LATEST_VERSION" >> $GITHUB_OUTPUT
           echo "published=false" >> $GITHUB_OUTPUT
           echo "Resolved latest version: $LATEST_VERSION"
+      - name: Notify Microsoft Teams
+        if: steps.publish.outputs.published == 'true' && github.event_name != 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TENANT_ID: ${{ secrets.TEAMS_TENANT_ID }}
+          CLIENT_ID: ${{ secrets.TEAMS_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.TEAMS_CLIENT_SECRET }}
+          TEAMS_USERNAME: ${{ secrets.TEAMS_USERNAME }}
+          TEAMS_PASSWORD: ${{ secrets.TEAMS_PASSWORD }}
+          TEAM_ID: ${{ secrets.TEAMS_TEAM_ID }}
+          CHANNEL_ID: ${{ secrets.TEAMS_CHANNEL_ID }}
+          VERSION: ${{ steps.publish.outputs.version }}
+        run: |
+          TAG="v${VERSION}"
+          RELEASE_URL=$(gh release view "$TAG" --json url -q .url)
+          NOTES=$(gh release view "$TAG" --json body -q .body | head -c 3000)
+
+          # Remove "([@user](url))" from changelog entries, but keep it in the Authors section
+          NOTES=$(printf '%s\n' "$NOTES" | sed -E '/^#+ Authors/,$!s/ \((\[@[^]]+\]\([^)]*\)(, )?)+\)//g')
+
+          # Convert Markdown to HTML (falls back to escaped plain text if the call fails)
+          NOTES_HTML=$(gh api markdown -f text="$NOTES" -f mode=gfm -f context="$GITHUB_REPOSITORY" 2>/dev/null) \
+            || NOTES_HTML="<pre>$(printf '%s' "$NOTES" | jq -Rrs @html)</pre>"
+
+          TOKEN=$(curl -sf -X POST "https://login.microsoftonline.com/$TENANT_ID/oauth2/v2.0/token" \
+            -d grant_type=password \
+            -d client_id="$CLIENT_ID" \
+            --data-urlencode client_secret="$CLIENT_SECRET" \
+            --data-urlencode username="$TEAMS_USERNAME" \
+            --data-urlencode password="$TEAMS_PASSWORD" \
+            -d scope="https://graph.microsoft.com/.default" | jq -r .access_token)
+          echo "::add-mask::$TOKEN"
+
+          jq -n --arg v "$VERSION" --arg url "$RELEASE_URL" --arg notes "$NOTES_HTML" '{
+            body: {
+              contentType: "html",
+              content: "<h3>🚀 VERSION UPDATE: <a href=\"\($url)\">\($v)</a></h3>\($notes)"
+            }
+          }' | curl -sf -X POST \
+                "https://graph.microsoft.com/v1.0/teams/$TEAM_ID/channels/$CHANNEL_ID/messages" \
+                -H "Authorization: Bearer $TOKEN" \
+                -H "Content-Type: application/json" -d @-

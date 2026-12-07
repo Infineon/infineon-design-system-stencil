@@ -148,7 +148,7 @@ export const IfxAlert: StencilVueComponent<JSX.IfxAlert> = /*@__PURE__*/ defineC
   'variant',
   'icon',
   'closable',
-  'AriaLiveText',
+  'ariaLiveText',
   'ifxClose'
 ], [
   'ifxClose'
@@ -190,7 +190,8 @@ export const IfxButton: StencilVueComponent<JSX.IfxButton> = /*@__PURE__*/ defin
   'target',
   'type',
   'fullWidth',
-  'ariaLabelText'
+  'ariaLabelText',
+  'download'
 ]);
 
 
@@ -292,7 +293,10 @@ export const IfxContentSwitcher: StencilVueComponent<JSX.IfxContentSwitcher> = /
 
 export const IfxContentSwitcherItem: StencilVueComponent<JSX.IfxContentSwitcherItem> = /*@__PURE__*/ defineContainer<JSX.IfxContentSwitcherItem>('ifx-content-switcher-item', defineIfxContentSwitcherItem, [
   'selected',
-  'value'
+  'value',
+  'itemSelected'
+], [
+  'itemSelected'
 ]);
 
 
@@ -627,6 +631,7 @@ export const IfxMultiselect: StencilVueComponent<JSX.IfxMultiselect> = /*@__PURE
   'ariaSelectAllLabel',
   'ariaExpandAllLabel',
   'ariaCollapseAllLabel',
+  'appendToBody',
   'ifxSelect',
   'ifxOpen',
   'ifxClear'
@@ -873,6 +878,7 @@ export const IfxSelect: StencilVueComponent<JSX.IfxSelect, JSX.IfxSelect["value"
   'ariaSelectLabelledBy',
   'ariaSelectDescribedBy',
   'options',
+  'appendToBody',
   'ifxSelect',
   'ifxClear',
   'ifxInput',

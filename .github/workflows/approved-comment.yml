@@ -1,0 +1,96 @@
+name: Comment on approved issues
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  issues: write
+concurrency:
+  group: approved-comment-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  comment:
+    if: >
+      contains(
+        fromJSON('["approved", "Low Priority", "Mid Priority", "High Priority"]'),
+        github.event.label.name
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post timeframe comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue = context.payload.issue;
+            const MARKER = '<!-- approved-priority-comment -->';
+            // Skip issues opened by the team
+            const excludedUsers = ['tishoyanchev', 'SergejLust', 'joaoaraujo-pt', 'sofiacarvalho-ifx', 'bestcatarina'].map(u => u.toLowerCase());
+
+            const author = issue.user.login;
+            if (
+              excludedUsers.includes(author.toLowerCase())
+            ) {
+              core.info(`Issue opened by ${author}, skipping.`);
+              return;
+            }
+
+            // Adjust label names and timeframes to match your repo.
+            // Listed from highest to lowest: if several priority labels
+            // are present, the highest one wins.
+            const priorities = [
+              { label: 'High Priority', name: 'high', timeframe: '1-2 weeks' },
+              { label: 'Mid Priority',  name: 'mid',  timeframe: '4-8 weeks' },
+              { label: 'Low Priority',  name: 'low',  timeframe: '2-3 months' },
+            ];
+
+            // 1. Fetch the CURRENT labels instead of trusting the event payload,
+            //    which can be outdated if labels were added in quick succession.
+            const currentLabels = await github.paginate(
+              github.rest.issues.listLabelsOnIssue,
+              { owner, repo, issue_number: issue.number, per_page: 100 }
+            );
+            const names = currentLabels.map(l => l.name);
+
+            // 2. Both conditions must be met: 'approved' + a priority label
+            if (!names.includes('approved')) {
+              core.info("Issue is not 'approved' yet, skipping.");
+              return;
+            }
+            const priority = priorities.find(p => names.includes(p.label));
+            if (!priority) {
+              core.info('No priority label yet, skipping.');
+              return;
+            }
+
+            // 3. Duplicate guard: skip if we already posted this comment
+            const comments = await github.paginate(
+              github.rest.issues.listComments,
+              { owner, repo, issue_number: issue.number, per_page: 100 }
+            );
+            const alreadyPosted = comments.some(
+              c => c.user?.type === 'Bot' && c.body?.includes(MARKER)
+            );
+            if (alreadyPosted) {
+              core.info('Comment already posted, skipping.');
+              return;
+            }
+
+            // 4. Post the comment
+            const body =
+            `Hello @${issue.user.login}, thank you for your contribution! 🙏\n\n` +
+            `Your issue has been approved and marked as **${priority.name} priority**. ` +
+            `The estimated timeframe for ${priority.name} priority issues is **${priority.timeframe}**. ` +
+            `Please note that this is an estimate and not a guarantee, as timelines can shift depending on complexity and team capacity.\n\n` +
+            `If you'd like to help speed things up, you're welcome to open a pull request. ` +
+            `Our [Contributing Guidelines](https://github.com/Infineon/infineon-design-system-stencil/blob/master/CONTRIBUTING.md) explain how to get started.\n\n` +
+            MARKER;
+
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: issue.number,
+              body,
+            });

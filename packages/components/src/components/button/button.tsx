@@ -40,6 +40,8 @@ export class Button {
 	@Prop() readonly fullWidth: boolean = false;
 	/** Accessible label for screen readers when text is not enough */
 	@Prop() readonly ariaLabelText: string | null;
+	/** Optional filename or download hint for the linked resource. */
+	@Prop() readonly download: string;
 	@Element() el: HTMLIfxButtonElement;
 
 	private focusableElement: HTMLElement;
@@ -164,6 +166,7 @@ export class Button {
 						this.theme === "danger" ? "Dangerous action" : undefined
 					}
 					aria-label={this.ariaLabelText || undefined}
+					download={this.download}
 				>
 					<slot></slot>
 				</a>

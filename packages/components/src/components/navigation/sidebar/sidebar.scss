@@ -1,9 +1,9 @@
 @use "@infineon/design-system-tokens/dist/tokens";
 
 :host {
+  display: flex;
+  flex: none;
   height: 100%;
-  display: inline-flex;
-  width: 100%;
 }
 
 .sidebar__container {

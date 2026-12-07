@@ -113,7 +113,7 @@ export namespace Components {
           * Aria live region setting for accessibility announcements.
           * @default "assertive"
          */
-        "AriaLiveText": "assertive";
+        "ariaLiveText": "off" | "polite" | "assertive";
         /**
           * Wether the component can be closed by the user.
           * @default true
@@ -188,6 +188,10 @@ export namespace Components {
           * @default false
          */
         "disabled": boolean;
+        /**
+          * Optional filename or download hint for the linked resource.
+         */
+        "download": string;
         /**
           * If true, button stretches to fill the available width.
           * @default false
@@ -1127,6 +1131,11 @@ export namespace Components {
     }
     interface IfxMultiselect {
         /**
+          * Renders the dropdown in the top layer so parent clipping can't cut it off.
+          * @default false
+         */
+        "appendToBody": boolean;
+        /**
           * ARIA label for the “Clear all” button.
           * @default "Clear all selections"
          */
@@ -1868,6 +1877,11 @@ export namespace Components {
      * slot-based architecture mirroring `ifx-multiselect`.
      */
     interface IfxSelect {
+        /**
+          * Renders the dropdown in the top layer so parent clipping can't cut it off.
+          * @default false
+         */
+        "appendToBody": boolean;
         /**
           * ARIA label for the clear button.
           * @default "Clear selection"
@@ -3023,6 +3037,10 @@ export interface IfxContentSwitcherCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLIfxContentSwitcherElement;
 }
+export interface IfxContentSwitcherItemCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIfxContentSwitcherItemElement;
+}
 export interface IfxCounterCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLIfxCounterElement;
@@ -3425,7 +3443,18 @@ declare global {
         prototype: HTMLIfxContentSwitcherElement;
         new (): HTMLIfxContentSwitcherElement;
     };
+    interface HTMLIfxContentSwitcherItemElementEventMap {
+        "itemSelected": any;
+    }
     interface HTMLIfxContentSwitcherItemElement extends Components.IfxContentSwitcherItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIfxContentSwitcherItemElementEventMap>(type: K, listener: (this: HTMLIfxContentSwitcherItemElement, ev: IfxContentSwitcherItemCustomEvent<HTMLIfxContentSwitcherItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIfxContentSwitcherItemElementEventMap>(type: K, listener: (this: HTMLIfxContentSwitcherItemElement, ev: IfxContentSwitcherItemCustomEvent<HTMLIfxContentSwitcherItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLIfxContentSwitcherItemElement: {
         prototype: HTMLIfxContentSwitcherItemElement;
@@ -4613,7 +4642,7 @@ declare namespace LocalJSX {
           * Aria live region setting for accessibility announcements.
           * @default "assertive"
          */
-        "AriaLiveText"?: "assertive";
+        "ariaLiveText"?: "off" | "polite" | "assertive";
         /**
           * Wether the component can be closed by the user.
           * @default true
@@ -4696,6 +4725,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * Optional filename or download hint for the linked resource.
+         */
+        "download"?: string;
         /**
           * If true, button stretches to fill the available width.
           * @default false
@@ -4966,6 +4999,10 @@ declare namespace LocalJSX {
     }
     interface IfxContentSwitcherItem {
         /**
+          * Fired when this item becomes selected, so the parent switcher can deselect the others.
+         */
+        "onItemSelected"?: (event: IfxContentSwitcherItemCustomEvent<any>) => void;
+        /**
           * Wether this option is currently selected.
           * @default false
          */
@@ -4973,7 +5010,7 @@ declare namespace LocalJSX {
         /**
           * Value associated with this option.
          */
-        "value"?: string;
+        "value": string;
     }
     interface IfxCounter {
         /**
@@ -5754,6 +5791,11 @@ declare namespace LocalJSX {
     }
     interface IfxMultiselect {
         /**
+          * Renders the dropdown in the top layer so parent clipping can't cut it off.
+          * @default false
+         */
+        "appendToBody"?: boolean;
+        /**
           * ARIA label for the “Clear all” button.
           * @default "Clear all selections"
          */
@@ -6498,6 +6540,11 @@ declare namespace LocalJSX {
      * slot-based architecture mirroring `ifx-multiselect`.
      */
     interface IfxSelect {
+        /**
+          * Renders the dropdown in the top layer so parent clipping can't cut it off.
+          * @default false
+         */
+        "appendToBody"?: boolean;
         /**
           * ARIA label for the clear button.
           * @default "Clear selection"
@@ -7682,7 +7729,7 @@ declare namespace LocalJSX {
         "variant": "primary" | "success" | "danger" | "warning" | "info";
         "icon": string;
         "closable": boolean;
-        "AriaLiveText": "assertive";
+        "ariaLiveText": "off" | "polite" | "assertive";
     }
     interface IfxBasicTableAttributes {
         "cols": any[] | string;
@@ -7707,6 +7754,7 @@ declare namespace LocalJSX {
         "type": "button" | "submit" | "reset";
         "fullWidth": boolean;
         "ariaLabelText": string | null;
+        "download": string;
     }
     interface IfxCardAttributes {
         "direction": "horizontal" | "vertical";
@@ -7953,6 +8001,7 @@ declare namespace LocalJSX {
         "ariaSelectAllLabel": string;
         "ariaExpandAllLabel": string;
         "ariaCollapseAllLabel": string;
+        "appendToBody": boolean;
     }
     interface IfxMultiselectGroupAttributes {
         "label": string;
@@ -8102,6 +8151,7 @@ declare namespace LocalJSX {
         "ariaClearLabel": string;
         "ariaSelectLabelledBy": string;
         "ariaSelectDescribedBy": string;
+        "appendToBody": boolean;
     }
     interface IfxSelectGroupAttributes {
         "label": string;
@@ -8342,7 +8392,7 @@ declare namespace LocalJSX {
         "ifx-chip": Omit<IfxChip, keyof IfxChipAttributes> & { [K in keyof IfxChip & keyof IfxChipAttributes]?: IfxChip[K] } & { [K in keyof IfxChip & keyof IfxChipAttributes as `attr:${K}`]?: IfxChipAttributes[K] } & { [K in keyof IfxChip & keyof IfxChipAttributes as `prop:${K}`]?: IfxChip[K] };
         "ifx-chip-item": Omit<IfxChipItem, keyof IfxChipItemAttributes> & { [K in keyof IfxChipItem & keyof IfxChipItemAttributes]?: IfxChipItem[K] } & { [K in keyof IfxChipItem & keyof IfxChipItemAttributes as `attr:${K}`]?: IfxChipItemAttributes[K] } & { [K in keyof IfxChipItem & keyof IfxChipItemAttributes as `prop:${K}`]?: IfxChipItem[K] };
         "ifx-content-switcher": IfxContentSwitcher;
-        "ifx-content-switcher-item": Omit<IfxContentSwitcherItem, keyof IfxContentSwitcherItemAttributes> & { [K in keyof IfxContentSwitcherItem & keyof IfxContentSwitcherItemAttributes]?: IfxContentSwitcherItem[K] } & { [K in keyof IfxContentSwitcherItem & keyof IfxContentSwitcherItemAttributes as `attr:${K}`]?: IfxContentSwitcherItemAttributes[K] } & { [K in keyof IfxContentSwitcherItem & keyof IfxContentSwitcherItemAttributes as `prop:${K}`]?: IfxContentSwitcherItem[K] };
+        "ifx-content-switcher-item": Omit<IfxContentSwitcherItem, keyof IfxContentSwitcherItemAttributes> & { [K in keyof IfxContentSwitcherItem & keyof IfxContentSwitcherItemAttributes]?: IfxContentSwitcherItem[K] } & { [K in keyof IfxContentSwitcherItem & keyof IfxContentSwitcherItemAttributes as `attr:${K}`]?: IfxContentSwitcherItemAttributes[K] } & { [K in keyof IfxContentSwitcherItem & keyof IfxContentSwitcherItemAttributes as `prop:${K}`]?: IfxContentSwitcherItem[K] } & OneOf<"value", IfxContentSwitcherItem["value"], IfxContentSwitcherItemAttributes["value"]>;
         "ifx-counter": Omit<IfxCounter, keyof IfxCounterAttributes> & { [K in keyof IfxCounter & keyof IfxCounterAttributes]?: IfxCounter[K] } & { [K in keyof IfxCounter & keyof IfxCounterAttributes as `attr:${K}`]?: IfxCounterAttributes[K] } & { [K in keyof IfxCounter & keyof IfxCounterAttributes as `prop:${K}`]?: IfxCounter[K] };
         "ifx-date-picker": Omit<IfxDatePicker, keyof IfxDatePickerAttributes> & { [K in keyof IfxDatePicker & keyof IfxDatePickerAttributes]?: IfxDatePicker[K] } & { [K in keyof IfxDatePicker & keyof IfxDatePickerAttributes as `attr:${K}`]?: IfxDatePickerAttributes[K] } & { [K in keyof IfxDatePicker & keyof IfxDatePickerAttributes as `prop:${K}`]?: IfxDatePicker[K] };
         "ifx-download": Omit<IfxDownload, keyof IfxDownloadAttributes> & { [K in keyof IfxDownload & keyof IfxDownloadAttributes]?: IfxDownload[K] } & { [K in keyof IfxDownload & keyof IfxDownloadAttributes as `attr:${K}`]?: IfxDownloadAttributes[K] } & { [K in keyof IfxDownload & keyof IfxDownloadAttributes as `prop:${K}`]?: IfxDownload[K] };

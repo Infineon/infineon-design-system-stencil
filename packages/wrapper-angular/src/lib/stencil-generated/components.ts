@@ -147,14 +147,14 @@ export declare interface IfxAiLabel extends Components.IfxAiLabel {}
 
 
 @ProxyCmp({
-  inputs: ['AriaLiveText', 'closable', 'icon', 'variant']
+  inputs: ['ariaLiveText', 'closable', 'icon', 'variant']
 })
 @Component({
   selector: 'ifx-alert',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['AriaLiveText', 'closable', 'icon', 'variant'],
+  inputs: ['ariaLiveText', 'closable', 'icon', 'variant'],
   outputs: ['ifxClose'],
   standalone: false
 })
@@ -278,7 +278,7 @@ export declare interface IfxBreadcrumbItemLabel extends Components.IfxBreadcrumb
 
 
 @ProxyCmp({
-  inputs: ['ariaLabelText', 'disabled', 'fullWidth', 'href', 'size', 'target', 'theme', 'type', 'variant'],
+  inputs: ['ariaLabelText', 'disabled', 'download', 'fullWidth', 'href', 'size', 'target', 'theme', 'type', 'variant'],
   methods: ['setFocus']
 })
 @Component({
@@ -286,7 +286,7 @@ export declare interface IfxBreadcrumbItemLabel extends Components.IfxBreadcrumb
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['ariaLabelText', 'disabled', 'fullWidth', 'href', 'size', 'target', 'theme', 'type', 'variant'],
+  inputs: ['ariaLabelText', 'disabled', 'download', 'fullWidth', 'href', 'size', 'target', 'theme', 'type', 'variant'],
   standalone: false
 })
 export class IfxButton {
@@ -614,11 +614,13 @@ export declare interface IfxContentSwitcher extends Components.IfxContentSwitche
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['selected', 'value'],
+  inputs: ['selected', { name: 'value', required: true }],
+  outputs: ['itemSelected'],
   standalone: false
 })
 export class IfxContentSwitcherItem {
   protected el: HTMLIfxContentSwitcherItemElement;
+  @Output() itemSelected = new EventEmitter<IfxContentSwitcherItemCustomEvent<any>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -626,7 +628,14 @@ export class IfxContentSwitcherItem {
 }
 
 
-export declare interface IfxContentSwitcherItem extends Components.IfxContentSwitcherItem {}
+import type { IfxContentSwitcherItemCustomEvent } from '@infineon/design-system';
+
+export declare interface IfxContentSwitcherItem extends Components.IfxContentSwitcherItem {
+  /**
+   * Fired when this item becomes selected, so the parent switcher can deselect the others.
+   */
+  itemSelected: EventEmitter<IfxContentSwitcherItemCustomEvent<any>>;
+}
 
 
 @ProxyCmp({
@@ -1452,7 +1461,7 @@ Use this event for two-way binding (v-model in Vue, [(ngModel)] in Angular).
 
 
 @ProxyCmp({
-  inputs: ['ariaClearLabel', 'ariaCollapseAllLabel', 'ariaExpandAllLabel', 'ariaMultiSelectDescribedBy', 'ariaMultiSelectLabel', 'ariaMultiSelectLabelledBy', 'ariaSearchLabel', 'ariaSelectAllLabel', 'ariaToggleLabel', 'caption', 'collapseLabel', 'disabled', 'error', 'expandLabel', 'label', 'name', 'noResultsMessage', 'placeholder', 'readOnly', 'required', 'searchPlaceholder', 'selectAllLabel', 'showClearButton', 'showExpandCollapse', 'showNoResultsMessage', 'showSearch', 'showSelectAll'],
+  inputs: ['appendToBody', 'ariaClearLabel', 'ariaCollapseAllLabel', 'ariaExpandAllLabel', 'ariaMultiSelectDescribedBy', 'ariaMultiSelectLabel', 'ariaMultiSelectLabelledBy', 'ariaSearchLabel', 'ariaSelectAllLabel', 'ariaToggleLabel', 'caption', 'collapseLabel', 'disabled', 'error', 'expandLabel', 'label', 'name', 'noResultsMessage', 'placeholder', 'readOnly', 'required', 'searchPlaceholder', 'selectAllLabel', 'showClearButton', 'showExpandCollapse', 'showNoResultsMessage', 'showSearch', 'showSelectAll'],
   methods: ['clearSelection']
 })
 @Component({
@@ -1460,7 +1469,7 @@ Use this event for two-way binding (v-model in Vue, [(ngModel)] in Angular).
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['ariaClearLabel', 'ariaCollapseAllLabel', 'ariaExpandAllLabel', 'ariaMultiSelectDescribedBy', 'ariaMultiSelectLabel', 'ariaMultiSelectLabelledBy', 'ariaSearchLabel', 'ariaSelectAllLabel', 'ariaToggleLabel', 'caption', 'collapseLabel', 'disabled', 'error', 'expandLabel', 'label', 'name', 'noResultsMessage', 'placeholder', 'readOnly', 'required', 'searchPlaceholder', 'selectAllLabel', 'showClearButton', 'showExpandCollapse', 'showNoResultsMessage', 'showSearch', 'showSelectAll'],
+  inputs: ['appendToBody', 'ariaClearLabel', 'ariaCollapseAllLabel', 'ariaExpandAllLabel', 'ariaMultiSelectDescribedBy', 'ariaMultiSelectLabel', 'ariaMultiSelectLabelledBy', 'ariaSearchLabel', 'ariaSelectAllLabel', 'ariaToggleLabel', 'caption', 'collapseLabel', 'disabled', 'error', 'expandLabel', 'label', 'name', 'noResultsMessage', 'placeholder', 'readOnly', 'required', 'searchPlaceholder', 'selectAllLabel', 'showClearButton', 'showExpandCollapse', 'showNoResultsMessage', 'showSearch', 'showSelectAll'],
   outputs: ['ifxSelect', 'ifxOpen', 'ifxClear'],
   standalone: false
 })
@@ -2024,7 +2033,7 @@ export declare interface IfxSegmentedControl extends Components.IfxSegmentedCont
 
 
 @ProxyCmp({
-  inputs: ['ariaClearLabel', 'ariaSearchLabel', 'ariaSelectDescribedBy', 'ariaSelectLabel', 'ariaSelectLabelledBy', 'caption', 'disabled', 'error', 'label', 'name', 'noResultsMessage', 'options', 'placeholder', 'placeholderValue', 'readOnly', 'required', 'searchPlaceholderValue', 'showClearButton', 'showSearch', 'size', 'value'],
+  inputs: ['appendToBody', 'ariaClearLabel', 'ariaSearchLabel', 'ariaSelectDescribedBy', 'ariaSelectLabel', 'ariaSelectLabelledBy', 'caption', 'disabled', 'error', 'label', 'name', 'noResultsMessage', 'options', 'placeholder', 'placeholderValue', 'readOnly', 'required', 'searchPlaceholderValue', 'showClearButton', 'showSearch', 'size', 'value'],
   methods: ['clearSelection', 'getValue', 'setValue', 'showDropdown', 'hideDropdown']
 })
 @Component({
@@ -2032,7 +2041,7 @@ export declare interface IfxSegmentedControl extends Components.IfxSegmentedCont
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['ariaClearLabel', 'ariaSearchLabel', 'ariaSelectDescribedBy', 'ariaSelectLabel', 'ariaSelectLabelledBy', 'caption', 'disabled', 'error', 'label', 'name', 'noResultsMessage', 'options', 'placeholder', 'placeholderValue', 'readOnly', 'required', 'searchPlaceholderValue', 'showClearButton', 'showSearch', 'size', 'value'],
+  inputs: ['appendToBody', 'ariaClearLabel', 'ariaSearchLabel', 'ariaSelectDescribedBy', 'ariaSelectLabel', 'ariaSelectLabelledBy', 'caption', 'disabled', 'error', 'label', 'name', 'noResultsMessage', 'options', 'placeholder', 'placeholderValue', 'readOnly', 'required', 'searchPlaceholderValue', 'showClearButton', 'showSearch', 'size', 'value'],
   outputs: ['ifxSelect', 'ifxClear', 'ifxInput', 'ifxOpen'],
   standalone: false
 })

@@ -270,6 +270,7 @@
 
     &.placeholder:not(.disabled) {
       color: tokens.$ifxColorEngineering400;
+      font-size: 16px;
     }
   }
 
@@ -451,6 +452,16 @@
     z-index: 1000;
     display: flex;
     flex-direction: column;
+  }
+
+  .ifx-multiselect-dropdown-menu--top-layer {
+    visibility: hidden;
+    position: fixed;
+    inset: auto;
+    margin: 0 !important;
+    padding: 0 0 tokens.$ifxSpace100;
+    overflow: visible;
+    color: tokens.$ifxColorBaseBlack;
   }
 
   &:not(.readOnly):not(.disabled)
