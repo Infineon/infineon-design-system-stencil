@@ -32,12 +32,12 @@ export class IfxMultiselectGroupedExample {
   }
 }`;
   protected readonly htmlCode = `  &lt;ifx-multiselect
+    [required]=&quot;true&quot;
     label=&quot;KPIs&quot;
     placeholder=&quot;Select KPIs...&quot;
     name=&quot;multiselect&quot;
     [disabled]=&quot;false&quot;
     [readOnly]=&quot;false&quot;
-    [required]=&quot;true&quot;
     [showSearch]=&quot;true&quot;
     [showSelectAll]=&quot;true&quot;
     [showExpandCollapse]=&quot;true&quot;
