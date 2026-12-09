@@ -997,6 +997,9 @@ export class Multiselect {
 			(option) => option.value !== optionToRemove.value,
 		);
 		this.updateInitialParentStates();
+		if (this.selectedOnlyFilter) {
+			this.applySelectedOptionsFilter();
+		}
 		this.ifxSelect.emit(this.persistentSelectedOptions);
 	}
 

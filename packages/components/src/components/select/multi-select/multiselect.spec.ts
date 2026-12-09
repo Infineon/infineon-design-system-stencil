@@ -647,6 +647,32 @@ describe("ifx-multiselect", () => {
 		expect(getVisibleChips(page)).toHaveLength(1);
 	});
 
+	it("refreshes the selected-only dropdown when removing a chip", () => {
+		const optionInstance = { value: "one", selected: true };
+		const optionElement = { __stencil_instance: optionInstance };
+		const applySelectedOptionsFilter = jest.fn();
+		const context = {
+			isEffectivelyDisabled: () => false,
+			selectedOnlyFilter: true,
+			persistentSelectedOptions: [{ value: "one", label: "Option one" }],
+			el: { querySelectorAll: () => [optionElement] },
+			updateInitialParentStates: jest.fn(),
+			applySelectedOptionsFilter,
+			ifxSelect: { emit: jest.fn() },
+		};
+		const event = { stopPropagation: jest.fn() } as unknown as MouseEvent;
+
+		(Multiselect.prototype as any).removeSelection.call(
+			context,
+			{ value: "one" },
+			event,
+		);
+
+		expect(optionInstance.selected).toBe(false);
+		expect(context.persistentSelectedOptions).toEqual([]);
+		expect(applySelectedOptionsFilter).toHaveBeenCalledTimes(1);
+	});
+
 	it("shows all selected chips when they fit", async () => {
 		const page = await newSpecPage({
 			components: [Multiselect],
