@@ -31,6 +31,7 @@ ${'</'}script>
       :disabled="false"
       value=""
       :show-close-button="true"
+      show-delete-icon=""
       autocomplete="on"
       @ifxInput="handleInput"
       @ifxOpen="handleOpen" />
@@ -46,6 +47,7 @@ ${'</'}template>`;
       :disabled="false"
       value=""
       :show-close-button="true"
+      show-delete-icon=""
       autocomplete="on"
       @ifxInput="handleInput"
       @ifxOpen="handleOpen" />

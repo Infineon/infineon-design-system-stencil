@@ -9,7 +9,8 @@ export default {
 		isOpen: true,
 		value: "",
 		autocomplete: "on",
-		showCloseButton: true
+		showCloseButton: true,
+		showDeleteIcon: true
 	},
 
 	argTypes: {
@@ -77,6 +78,17 @@ export default {
 				},
 			},
 		},
+		showDeleteIcon: {
+			description:
+				"Determines whether a delete icon is shown in the search field.",
+			control: "boolean",
+			table: {
+				category: "ifx-search-bar props",
+				defaultValue: {
+					summary: true,
+				},
+			},
+		},
 		ifxInput: {
 			action: "ifxInput",
 			description: "Custom event emitted on input.",
@@ -120,13 +132,17 @@ const DefaultTemplate = ({
 	maxlength,
 	value,
 	autocomplete,
-	showCloseButton
+	showCloseButton,
+	showDeleteIcon
 }: Record<string, any>) => {
 	const element = document.createElement("ifx-search-bar");
 	element.setAttribute("is-open", isOpen);
 	element.setAttribute("disabled", disabled);
 	element.setAttribute("value", value);
 	element.setAttribute("show-close-button", showCloseButton);
+	if (showDeleteIcon) {
+		element.setAttribute("show-delete-icon", "");
+	}
 	element.setAttribute("autocomplete", autocomplete);
 	element.addEventListener("ifxInput", action("ifxInput"));
 	element.addEventListener("ifxOpen", action("ifxOpen"));

@@ -1693,6 +1693,11 @@ export namespace Components {
          */
         "showCloseButton": boolean;
         /**
+          * Show the clear icon when there is a non-empty value.
+          * @default false
+         */
+        "showDeleteIcon": boolean;
+        /**
           * Current input value of the search field. This is updated when the field emits input events.
          */
         "value": string | undefined;
@@ -6325,6 +6330,11 @@ declare namespace LocalJSX {
          */
         "showCloseButton"?: boolean;
         /**
+          * Show the clear icon when there is a non-empty value.
+          * @default false
+         */
+        "showDeleteIcon"?: boolean;
+        /**
           * Current input value of the search field. This is updated when the field emits input events.
          */
         "value"?: string | undefined;
@@ -8091,6 +8101,7 @@ declare namespace LocalJSX {
         "maxlength": number;
         "autocomplete": string;
         "showCloseButton": boolean;
+        "showDeleteIcon": boolean;
     }
     interface IfxSearchFieldAttributes {
         "value": string;
