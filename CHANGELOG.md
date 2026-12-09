@@ -1,3 +1,20 @@
+# v42.7.0 (Wed Dec 09 2026)
+
+#### 🚀 Enhancement
+
+- Search-bar: implements show-delete-icon prop [#2645](https://github.com/Infineon/infineon-design-system-stencil/pull/2645) ([@joaoaraujo-pt](https://github.com/joaoaraujo-pt) [@tishoyanchev](https://github.com/tishoyanchev))
+
+#### 🐛 Bug Fix
+
+- Fixes workflow syntax error [#2642](https://github.com/Infineon/infineon-design-system-stencil/pull/2642) ([@tishoyanchev](https://github.com/tishoyanchev))
+
+#### Authors: 2
+
+- João Araújo ([@joaoaraujo-pt](https://github.com/joaoaraujo-pt))
+- Tisho Yanchev ([@tishoyanchev](https://github.com/tishoyanchev))
+
+---
+
 # v42.6.0 (Fri Dec 04 2026)
 
 #### 🚀 Enhancement
