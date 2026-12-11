@@ -133,6 +133,11 @@
   &.has-value::-webkit-datetime-edit {
     color: tokens.$ifxColorBaseBlack;
   }
+
+  &.has-value:disabled::-webkit-datetime-edit,
+  &.has-value:disabled::-webkit-datetime-edit-text {
+    color: tokens.$ifxColorBaseWhite;
+  }
 }
 
 ::-webkit-datetime-edit {

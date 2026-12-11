@@ -14,6 +14,7 @@
 | `isOpen`          | `is-open`           | Controls whether the search bar is expanded (open) or collapsed. This is mirrored into internal state and drives the visible UI. | `boolean` | `true`      |
 | `maxlength`       | `maxlength`         | Maximum allowed length for the search input.                                                                                     | `number`  | `undefined` |
 | `showCloseButton` | `show-close-button` | Toggles the close button outside the input field                                                                                 | `boolean` | `true`      |
+| `showDeleteIcon`  | `show-delete-icon`  | Show the clear icon when there is a non-empty value.                                                                             | `boolean` | `false`     |
 | `value`           | `value`             | Current input value of the search field. This is updated when the field emits input events.                                      | `string`  | `undefined` |
 
 

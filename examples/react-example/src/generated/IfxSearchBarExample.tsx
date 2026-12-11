@@ -18,6 +18,7 @@ export function IfxSearchBarExample() {
         disabled={false}
         value=""
         showCloseButton={true}
+        showDeleteIcon=""
         autocomplete="on"
         onIfxInput={handleInput}
         onIfxOpen={handleOpen} />
@@ -48,6 +49,7 @@ export function IfxSearchBarExample() {
         disabled={false}
         value=""
         showCloseButton={true}
+        showDeleteIcon=""
         autocomplete="on"
         onIfxInput={handleInput}
         onIfxOpen={handleOpen} />
