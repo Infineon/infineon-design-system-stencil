@@ -37,12 +37,12 @@ ${'</'}script>
 <template>
   <div>
     <ifx-multiselect
+      required=""
       label="KPIs"
       placeholder="Select KPIs..."
       name="multiselect"
       :disabled="false"
       :read-only="false"
-      :required="true"
       :show-search="true"
       :show-select-all="true"
       :show-expand-collapse="true"
@@ -93,12 +93,12 @@ ${'</'}template>`;
 <template>
   <div>
     <ifx-multiselect
+      required=""
       label="KPIs"
       placeholder="Select KPIs..."
       name="multiselect"
       :disabled="false"
       :read-only="false"
-      :required="true"
       :show-search="true"
       :show-select-all="true"
       :show-expand-collapse="true"

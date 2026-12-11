@@ -1,4 +1,7 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { newSpecPage } from "jest-stencil-runner";
+import { Chip } from "../../chip/chip";
 import { Multiselect } from "./multiselect";
 import { MultiselectGroup } from "./multiselect-group";
 import { MultiselectOption } from "./multiselect-option";
@@ -67,6 +70,48 @@ describe("ifx-multiselect", () => {
 		expect(page.root.getAttribute("placeholder")).toBe("Select options...");
 	});
 
+	it("provides keyboard focus targets for chips, options, clearing, and toggle", async () => {
+		const page = await newSpecPage({
+			components: [Multiselect, MultiselectOption],
+			html: `
+				<ifx-multiselect show-search="false" show-select-all="false" show-expand-collapse="false">
+					<ifx-multiselect-option value="option">Option</ifx-multiselect-option>
+				</ifx-multiselect>
+			`,
+		});
+		const component = page.rootInstance as any;
+		component.persistentSelectedOptions = [
+			{ value: "selected-one", label: "Selected one", selected: true },
+			{ value: "selected-two", label: "Selected two", selected: true },
+		];
+		component.visibleSelectedCount = 1;
+		component.dropdownOpen = true;
+		await page.waitForChanges();
+
+		const root = page.root!;
+		const shadowRoot = root.shadowRoot!;
+		const expectTabIndex = (element: Element | null) => {
+			expect(element?.getAttribute("tabindex")).toBe("0");
+		};
+
+		expectTabIndex(shadowRoot.querySelector(".ifx-multiselect-wrapper"));
+		expectTabIndex(shadowRoot.querySelector(".ifx-multiselect-chip"));
+		expectTabIndex(shadowRoot.querySelector(".ifx-multiselect-chip-remove"));
+		expectTabIndex(shadowRoot.querySelector(".ifx-multiselect-indicator"));
+		expectTabIndex(
+			root
+				.querySelector("ifx-multiselect-option")
+				?.shadowRoot?.querySelector('[role="option"]') ?? null,
+		);
+		expectTabIndex(shadowRoot.querySelector(".ifx-clear-button"));
+		expect(
+			shadowRoot
+				.querySelector(".icon-wrapper-down")
+				?.getAttribute("aria-label"),
+		).toBe("Toggle dropdown");
+		expectTabIndex(shadowRoot.querySelector(".icon-wrapper-down"));
+	});
+
 	it("handles different sizes", async () => {
 		const page = await newSpecPage({
 			components: [Multiselect],
@@ -83,6 +128,110 @@ describe("ifx-multiselect", () => {
 		});
 
 		expect(page.root.hasAttribute("disabled")).toBe(true);
+	});
+
+	it("blocks mouse and keyboard interaction and propagates disabled state", async () => {
+		const page = await newSpecPage({
+			components: [Multiselect, MultiselectGroup, MultiselectOption, Chip],
+			html: `
+				<ifx-multiselect>
+					<ifx-multiselect-group label="Revenue">
+						<ifx-multiselect-option value="parent">
+							Parent
+							<ifx-multiselect-option value="child" selected slot="children">Child</ifx-multiselect-option>
+						</ifx-multiselect-option>
+					</ifx-multiselect-group>
+				</ifx-multiselect>
+			`,
+		});
+		const component = page.rootInstance as any;
+		const option = page.root.querySelector("ifx-multiselect-option");
+		const selectedOption = option.querySelector("ifx-multiselect-option");
+		const optionInstance = (selectedOption as any).__stencil_instance;
+		const initialSelections = [
+			{ value: "kept", label: "Kept", selected: true },
+		];
+		component.persistentSelectedOptions = initialSelections;
+		component.visibleSelectedCount = 1;
+		page.root.disabled = true;
+		await page.waitForChanges();
+		const selectedChip = page.root.shadowRoot.querySelector("ifx-chip");
+		expect(page.root.shadowRoot.querySelector(".ifx-clear-button")).toBeNull();
+		const wrapper = page.root.shadowRoot.querySelector(
+			".ifx-multiselect-wrapper",
+		) as HTMLElement;
+		wrapper.click();
+		wrapper.dispatchEvent(
+			new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+		);
+		selectedOption.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+		selectedOption.dispatchEvent(
+			new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }),
+		);
+		selectedChip.shadowRoot
+			.querySelector(".wrapper__unselect-button")
+			.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+
+		component.selectAll();
+		component.expandAll();
+		component.collapseAll();
+		await component.clearSelection();
+		await page.waitForChanges();
+
+		expect(component.dropdownOpen).toBe(false);
+		expect(component.persistentSelectedOptions).toEqual(initialSelections);
+		expect(optionInstance.selected).toBe(true);
+		expect(selectedChip.disabled).toBe(true);
+		expect(
+			selectedChip.shadowRoot
+				.querySelector(".chip__wrapper")
+				.classList.contains("disabled"),
+		).toBe(true);
+		expect(
+			selectedOption.shadowRoot
+				.querySelector('[role="option"]')
+				.getAttribute("aria-disabled"),
+		).toBe("true");
+		expect(
+			page.root.shadowRoot
+				.querySelector(".ifx-multiselect-wrapper")
+				.getAttribute("aria-disabled"),
+		).toBe("true");
+		expect(
+			page.root.shadowRoot
+				.querySelector(".ifx-multiselect-wrapper")
+				.getAttribute("tabindex"),
+		).toBeNull();
+	});
+
+	it("allows interaction when disabled with an error, matching single-select", async () => {
+		const page = await newSpecPage({
+			components: [Multiselect],
+			html: `<ifx-multiselect disabled error show-search="false" show-expand-collapse="false"></ifx-multiselect>`,
+		});
+		const wrapper = page.root.shadowRoot.querySelector(
+			".ifx-multiselect-wrapper",
+		) as HTMLElement;
+
+		expect(wrapper.classList.contains("error")).toBe(true);
+		expect(wrapper.classList.contains("disabled")).toBe(false);
+		expect(wrapper.getAttribute("aria-disabled")).toBeNull();
+		expect(wrapper.getAttribute("tabindex")).toBe("0");
+		wrapper.dispatchEvent(
+			new KeyboardEvent("keydown", {
+				key: "Enter",
+				code: "Enter",
+				bubbles: true,
+			}),
+		);
+		await page.waitForChanges();
+
+		expect(page.rootInstance.dropdownOpen).toBe(true);
+		expect(
+			page.root.shadowRoot
+				.querySelector(".select-all-wrapper")
+				.classList.contains("disabled"),
+		).toBe(false);
 	});
 
 	it("handles error state", async () => {
@@ -132,10 +281,13 @@ describe("ifx-multiselect", () => {
 	it("should handle required state", async () => {
 		const page = await newSpecPage({
 			components: [Multiselect],
-			html: `<ifx-multiselect required></ifx-multiselect>`,
+			html: `<ifx-multiselect required label="Required field"></ifx-multiselect>`,
 		});
 
 		expect(page.root.hasAttribute("required")).toBe(true);
+		expect(page.root?.shadowRoot?.querySelector(".required")?.textContent).toBe(
+			"*",
+		);
 	});
 
 	it("recognizes grouped options as root options", async () => {
@@ -197,7 +349,9 @@ describe("ifx-multiselect", () => {
 		]);
 
 		expect(option).toMatchObject({ value: "total", selected: true });
-		expect(selectedOptions.map((selected) => selected.value)).toEqual(["total"]);
+		expect(selectedOptions.map((selected) => selected.value)).toEqual([
+			"total",
+		]);
 	});
 
 	it("restores hidden groups when search is cleared through handleSearch", async () => {
@@ -224,6 +378,102 @@ describe("ifx-multiselect", () => {
 		await new Promise((resolve) => setTimeout(resolve, 200));
 
 		expect(group.classList.contains("empty-group")).toBe(false);
+	});
+
+	it("opens the overflow indicator with selected options and their parent context", async () => {
+		const page = await newSpecPage({
+			components: [Multiselect, MultiselectGroup, MultiselectOption],
+			html: `
+				<ifx-multiselect>
+					<ifx-multiselect-group label="Region">
+						<ifx-multiselect-option value="region">
+							Region
+							<ifx-multiselect-option value="selected" selected slot="children">Selected</ifx-multiselect-option>
+							<ifx-multiselect-option value="sibling" slot="children">Sibling</ifx-multiselect-option>
+						</ifx-multiselect-option>
+					</ifx-multiselect-group>
+					<ifx-multiselect-group label="Unselected">
+						<ifx-multiselect-option value="unselected">Unselected</ifx-multiselect-option>
+					</ifx-multiselect-group>
+					<ifx-multiselect-option value="other" selected>Other</ifx-multiselect-option>
+				</ifx-multiselect>
+			`,
+		});
+		const component = page.rootInstance as any;
+		component.persistentSelectedOptions = [
+			{ value: "selected", label: "Selected", selected: true },
+			{ value: "other", label: "Other", selected: true },
+		];
+		component.visibleSelectedCount = 1;
+		await page.waitForChanges();
+
+		const indicator = page.root.shadowRoot.querySelector(
+			".ifx-multiselect-indicator[role='button']",
+		) as HTMLElement;
+		indicator.click();
+		await new Promise((resolve) => setTimeout(resolve, 0));
+		await new Promise((resolve) =>
+			requestAnimationFrame(() => requestAnimationFrame(resolve)),
+		);
+		await page.waitForChanges();
+
+		const options = Array.from(
+			page.root.querySelectorAll("ifx-multiselect-option"),
+		) as HTMLIfxMultiselectOptionElement[];
+		const optionClass = (option: HTMLIfxMultiselectOptionElement) =>
+			option.shadowRoot.querySelector(".option").classList;
+
+		expect(component.dropdownOpen).toBe(true);
+		expect(optionClass(options[0]).contains("search-parent")).toBe(true);
+		expect(optionClass(options[1]).contains("search-match")).toBe(true);
+		expect(optionClass(options[2]).contains("search-hidden")).toBe(true);
+		expect(optionClass(options[3]).contains("search-hidden")).toBe(true);
+		expect(optionClass(options[4]).contains("search-match")).toBe(true);
+		const groups = Array.from(
+			page.root.querySelectorAll("ifx-multiselect-group"),
+		) as HTMLElement[];
+		expect(groups[0].classList.contains("empty-group")).toBe(false);
+		expect(groups[1].classList.contains("empty-group")).toBe(true);
+	});
+
+	it("closes the selected-only dropdown when the overflow indicator is activated again", async () => {
+		const page = await newSpecPage({
+			components: [Multiselect, MultiselectOption],
+			html: `
+				<ifx-multiselect>
+					<ifx-multiselect-option value="first" selected>First</ifx-multiselect-option>
+					<ifx-multiselect-option value="second" selected>Second</ifx-multiselect-option>
+				</ifx-multiselect>
+			`,
+		});
+		const component = page.rootInstance as any;
+		component.persistentSelectedOptions = [
+			{ value: "first", label: "First", selected: true },
+			{ value: "second", label: "Second", selected: true },
+		];
+		component.visibleSelectedCount = 1;
+		await page.waitForChanges();
+
+		const activateIndicator = () => {
+			const indicator = page.root.shadowRoot.querySelector(
+				".ifx-multiselect-indicator[role='button']",
+			) as HTMLElement;
+			indicator.dispatchEvent(
+				new KeyboardEvent("keydown", {
+					key: "Enter",
+					bubbles: true,
+				}),
+			);
+		};
+
+		activateIndicator();
+		await page.waitForChanges();
+		expect(component.dropdownOpen).toBe(true);
+		expect(component.selectedOnlyFilter).toBe(true);
+
+		activateIndicator();
+		await page.waitForChanges();
+		expect(component.dropdownOpen).toBe(false);
 	});
 
 	it("shows only groups containing visible search results and restores them on reset", () => {
@@ -307,9 +557,9 @@ describe("ifx-multiselect", () => {
 
 		expect(child.selected).toBe(true);
 		expect(
-			parent.shadowRoot.querySelector('[role="option"]').getAttribute(
-				"aria-expanded",
-			),
+			parent.shadowRoot
+				.querySelector('[role="option"]')
+				.getAttribute("aria-expanded"),
 		).toBe("true");
 	});
 
@@ -397,6 +647,32 @@ describe("ifx-multiselect", () => {
 		expect(getVisibleChips(page)).toHaveLength(1);
 	});
 
+	it("refreshes the selected-only dropdown when removing a chip", () => {
+		const optionInstance = { value: "one", selected: true };
+		const optionElement = { __stencil_instance: optionInstance };
+		const applySelectedOptionsFilter = jest.fn();
+		const context = {
+			isEffectivelyDisabled: () => false,
+			selectedOnlyFilter: true,
+			persistentSelectedOptions: [{ value: "one", label: "Option one" }],
+			el: { querySelectorAll: () => [optionElement] },
+			updateInitialParentStates: jest.fn(),
+			applySelectedOptionsFilter,
+			ifxSelect: { emit: jest.fn() },
+		};
+		const event = { stopPropagation: jest.fn() } as unknown as MouseEvent;
+
+		(Multiselect.prototype as any).removeSelection.call(
+			context,
+			{ value: "one" },
+			event,
+		);
+
+		expect(optionInstance.selected).toBe(false);
+		expect(context.persistentSelectedOptions).toEqual([]);
+		expect(applySelectedOptionsFilter).toHaveBeenCalledTimes(1);
+	});
+
 	it("shows all selected chips when they fit", async () => {
 		const page = await newSpecPage({
 			components: [Multiselect],
@@ -461,5 +737,40 @@ describe("ifx-multiselect", () => {
 
 		expect(getVisibleChips(page)).toHaveLength(1);
 		expect(getVisibleIndicators(page)[0]?.textContent).toBe("+2");
+		expect(getVisibleIndicators(page)[0]?.getAttribute("aria-label")).toBe(
+			"Show 2 more selected options",
+		);
+	});
+
+	it("renders the remaining count indicator in disabled mode", async () => {
+		const page = await newSpecPage({
+			components: [Multiselect],
+			html: `<ifx-multiselect disabled></ifx-multiselect>`,
+		});
+
+		page.rootInstance.persistentSelectedOptions = [
+			{ value: "one", label: "Option one", selected: true },
+			{ value: "two", label: "Option two", selected: true },
+		];
+		page.rootInstance.visibleSelectedCount = 1;
+		await page.waitForChanges();
+
+		const indicator = page.root.shadowRoot.querySelector(
+			".ifx-multiselect-indicator[role='button']",
+		);
+		expect(page.root.shadowRoot.querySelector(".ifx-clear-button")).toBeNull();
+		expect(
+			page.root.shadowRoot.querySelector(".icon-wrapper-down"),
+		).not.toBeNull();
+		expect(indicator.classList.contains("disabled")).toBe(true);
+		expect(indicator.getAttribute("aria-disabled")).toBe("true");
+		expect(indicator.getAttribute("tabindex")).toBe("-1");
+		const multiselectStyles = readFileSync(
+			join(__dirname, "multiselect.scss"),
+			"utf8",
+		);
+		expect(multiselectStyles).toMatch(
+			/\.ifx-multiselect-indicator\s*\{[\s\S]*?&\.disabled\s*\{[\s\S]*?background-color:\s*tokens\.\$ifxColorEngineering200;[\s\S]*?color:\s*tokens\.\$ifxColorEngineering300;[\s\S]*?pointer-events:\s*none;/,
+		);
 	});
 });

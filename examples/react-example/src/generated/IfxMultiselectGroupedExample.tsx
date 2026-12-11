@@ -19,12 +19,12 @@ export function IfxMultiselectGroupedExample() {
   return (
     <>
       <IfxMultiselect
+        required=""
         label="KPIs"
         placeholder="Select KPIs..."
         name="multiselect"
         disabled={false}
         readOnly={false}
-        required={true}
         showSearch={true}
         showSelectAll={true}
         showExpandCollapse={true}
@@ -95,12 +95,12 @@ export function IfxMultiselectExample() {
 
   return (
       <IfxMultiselect
+        required=""
         label="KPIs"
         placeholder="Select KPIs..."
         name="multiselect"
         disabled={false}
         readOnly={false}
-        required={true}
         showSearch={true}
         showSelectAll={true}
         showExpandCollapse={true}
