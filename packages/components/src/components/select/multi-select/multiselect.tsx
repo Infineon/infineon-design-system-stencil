@@ -711,10 +711,16 @@ export class Multiselect {
 		});
 
 		this.persistentSelectedOptions = [];
-
+		if (this.selectedOnlyFilter) {
+				this.applySelectedOptionsFilter();
+		}
 		setTimeout(() => {
-			this.updateSlotBasedSelections(false);
-			this.ifxSelect.emit(this.persistentSelectedOptions);
+				this.updateInitialParentStates();
+				this.updateSlotBasedSelections(false);
+				if (this.selectedOnlyFilter) {
+						this.applySelectedOptionsFilter();
+				}
+				this.ifxSelect.emit(this.persistentSelectedOptions);
 		}, 0);
 	}
 
@@ -815,7 +821,8 @@ export class Multiselect {
 
 		this.applySelectedOptionsFilter();
 		if (!this.dropdownOpen) {
-			this.toggleDropdown();
+				this.positionDropdown();
+				this.toggleDropdown();
 		}
 	};
 

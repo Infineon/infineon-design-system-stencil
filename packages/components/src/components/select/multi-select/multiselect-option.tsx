@@ -21,7 +21,7 @@ export class MultiselectOption {
 	/** Whether this tree item is currently selected. */
 	@Prop({ reflect: true, mutable: true }) selected: boolean = false;
 	/** Whether this tree item is disabled and not interactive. */
-	@Prop({ reflect: true, mutable: true }) disabled: boolean = false;
+	@Prop({ reflect: true }) readonly disabled: boolean = false;
 	/** Whether this tree item is in an indeterminate (partially selected) state. */
 	@Prop({ reflect: true, mutable: true }) indeterminate: boolean = false;
 
@@ -601,7 +601,7 @@ export class MultiselectOption {
 					aria-disabled={effectivelyDisabled ? "true" : "false"}
 					data-level={this.depth}
 					data-value={this.value}
-					tabIndex={effectivelyDisabled ? -1 : 0}
+					tabIndex={-1}
 				>
 					<div class="option-item" style={optionItemStyle}>
 						<div
