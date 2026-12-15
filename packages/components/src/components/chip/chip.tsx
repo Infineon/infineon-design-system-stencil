@@ -252,7 +252,7 @@ export class Chip {
 
 	private handleWrapperKeyDown(event: KeyboardEvent) {
 		// Keymap oriented at https://www.w3.org/WAI/ARIA/apg/patterns/combobox/#keyboard_interaction
-		if (this.readOnly) return;
+		if (this.readOnly || this.disabled) return;
 
 		if (!this.opened) {
 			switch (event.code) {
@@ -421,7 +421,7 @@ async componentDidLoad() {
                   ${this.theme ? this.theme : "outlined"}
                   ${this.disabled ? "disabled" : ""}
                   ${this.readOnly ? "read-only" : ""}`}
-						tabIndex={0}
+						tabIndex={this.disabled ? -1 : 0}
 						onClick={
 							!this.readOnly && !this.disabled
 								? () => {
