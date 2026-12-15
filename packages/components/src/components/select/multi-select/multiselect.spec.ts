@@ -98,11 +98,12 @@ describe("ifx-multiselect", () => {
 		expectTabIndex(shadowRoot.querySelector(".ifx-multiselect-chip"));
 		expectTabIndex(shadowRoot.querySelector(".ifx-multiselect-chip-remove"));
 		expectTabIndex(shadowRoot.querySelector(".ifx-multiselect-indicator"));
-		expectTabIndex(
-			root
-				.querySelector("ifx-multiselect-option")
-				?.shadowRoot?.querySelector('[role="option"]') ?? null,
-		);
+		expect(
+				root
+						.querySelector("ifx-multiselect-option")
+						?.shadowRoot?.querySelector('[role="option"]')
+						?.getAttribute("tabindex"),
+		).toBe("-1");
 		expectTabIndex(shadowRoot.querySelector(".ifx-clear-button"));
 		expect(
 			shadowRoot
