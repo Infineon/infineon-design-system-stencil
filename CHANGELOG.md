@@ -1,3 +1,16 @@
+# v42.8.0 (Tue Dec 15 2026)
+
+#### 🚀 Enhancement
+
+- Multiselect: number indicator icon now opens a the menu containing only the selected options [#2594](https://github.com/Infineon/infineon-design-system-stencil/pull/2594) ([@sofiacarvalho-ifx](https://github.com/sofiacarvalho-ifx) [@tishoyanchev](https://github.com/tishoyanchev))
+
+#### Authors: 2
+
+- [@sofiacarvalho-ifx](https://github.com/sofiacarvalho-ifx)
+- Tisho Yanchev ([@tishoyanchev](https://github.com/tishoyanchev))
+
+---
+
 # v42.7.0 (Wed Dec 09 2026)
 
 #### 🚀 Enhancement

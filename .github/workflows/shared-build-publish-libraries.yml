@@ -191,7 +191,7 @@ jobs:
           jq -n --arg v "$VERSION" --arg url "$RELEASE_URL" --arg notes "$NOTES_HTML" '{
             body: {
               contentType: "html",
-              content: "<h3>🚀 VERSION UPDATE: <a href=\"\($url)\">\($v)</a></h3>\($notes)"
+              content: "<h3>VERSION UPDATE: <a href=\"\($url)\">\($v)</a></h3>\($notes)"
             }
           }' | curl -sf -X POST \
                 "https://graph.microsoft.com/v1.0/teams/$TEAM_ID/channels/$CHANNEL_ID/messages" \
