@@ -1,3 +1,16 @@
+# v42.8.1 (Wed Dec 16 2026)
+
+#### 🐛 Bug Fix
+
+- Single-select : fixes error state style inconsistencies, and renames high-reliablity-16 icon to high-reliability-16 [#2649](https://github.com/Infineon/infineon-design-system-stencil/pull/2649) ([@sofiacarvalho-ifx](https://github.com/sofiacarvalho-ifx) [@tishoyanchev](https://github.com/tishoyanchev))
+
+#### Authors: 2
+
+- [@sofiacarvalho-ifx](https://github.com/sofiacarvalho-ifx)
+- Tisho Yanchev ([@tishoyanchev](https://github.com/tishoyanchev))
+
+---
+
 # v42.8.0 (Tue Dec 15 2026)
 
 #### 🚀 Enhancement
