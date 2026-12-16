@@ -173,7 +173,7 @@ jobs:
           NOTES=$(gh release view "$TAG" --json body -q .body | head -c 3000)
 
           # Remove "([@user](url))" from changelog entries, but keep it in the Authors section
-          NOTES=$(printf '%s\n' "$NOTES" | sed -E '/^#+ Authors/,$!s/ \((\[@[^]]+\]\([^)]*\)(, )?)+\)//g')
+          NOTES=$(printf '%s\n' "$NOTES" | sed -E '/^#+ Authors/,$!s/ \(((\[@[^]]+\]\([^)]*\)|@[A-Za-z0-9_-]+)[ ,]*)+\)//g')
 
           # Convert Markdown to HTML (falls back to escaped plain text if the call fails)
           NOTES_HTML=$(gh api markdown -f text="$NOTES" -f mode=gfm -f context="$GITHUB_REPOSITORY" 2>/dev/null) \

@@ -5,9 +5,21 @@
   box-sizing: border-box;
   font-family: var(--ifx-font-family);
 
+  &.error {
+    .ifx-label-wrapper {
+      color: tokens.$ifxColorRed500;
+    }
+
+    &:has(.ifx-select-wrapper:hover):has(.ifx-select-input:not(.placeholder)) {
+      .ifx-label-wrapper {
+        color: tokens.$ifxColorRed600;
+      }
+    }
+  }
+
   &.disabled {
     & .ifx-label-wrapper {
-      color: tokens.$ifxColorEngineering300;
+      color: tokens.$ifxColorBaseBlack;
     }
 
     & .ifx-select-wrapper {
@@ -16,6 +28,10 @@
       border-color: tokens.$ifxColorEngineering300;
       cursor: default;
       user-select: none;
+
+      .ifx-clear-button {
+        display: none;
+      }
 
       .ifx-clear-button,
       .icon-wrapper-down,
@@ -34,6 +50,14 @@
       pointer-events: none;
       padding-left: 0;
       cursor: default;
+
+      .ifx-select-input.placeholder {
+        color: tokens.$ifxColorBaseBlack;
+      }
+
+      .ifx-select-icon-container {
+        display: none;
+      }
 
       .ifx-clear-button {
         display: none;
@@ -65,6 +89,10 @@
     line-height: tokens.$ifxLineHeightM;
   }
 
+  &.readOnly .ifx-select-wrapper {
+    padding-left: 0;
+  }
+
   // Option row height per size (inherits into the option shadows, incl. grouped ones).
   &.small-select .ifx-select-options {
     --ifx-select-option-height: #{tokens.$ifxSize400}; // 32px
@@ -85,6 +113,7 @@
 
   .required {
     margin-left: tokens.$ifxSpace50;
+    color: tokens.$ifxColorEngineering500;
 
     &.error {
       color: tokens.$ifxColorRed500;
@@ -150,6 +179,10 @@
       align-items: center;
       justify-content: center;
       padding-left: tokens.$ifxSpace100;
+
+      ifx-icon {
+        color: tokens.$ifxColorOcean500;
+      }
     }
 
     & .icon-wrapper-down {
@@ -159,6 +192,10 @@
 
   &:not(.disabled):not(.readOnly):hover:not(.active, :focus) {
     border-color: tokens.$ifxColorEngineering500;
+  }
+
+  &.error:hover {
+    border-color: tokens.$ifxColorRed700 !important;
   }
 
   & .icon-wrapper-up {
