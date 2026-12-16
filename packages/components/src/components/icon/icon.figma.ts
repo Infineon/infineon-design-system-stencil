@@ -1417,7 +1417,7 @@ figma.connect('https://figma.com/file/yWwaLoqsWLWygDxXfvdym9/?node-id=13333-3897
 
 
 figma.connect('https://figma.com/file/yWwaLoqsWLWygDxXfvdym9/?node-id=13333-3912', {
-    example: () => "high-reliablity-16"
+    example: () => "high-reliability-16"
 })
 
 
