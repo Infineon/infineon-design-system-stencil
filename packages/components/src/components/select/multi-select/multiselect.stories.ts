@@ -11,6 +11,7 @@ export default {
 	},
 	args: {
 		name: "multiselect",
+		size: "m",
 		disabled: false,
 		readOnly: false,
 		required: true,
@@ -40,6 +41,16 @@ export default {
 		appendToBody: false,
 	},
 	argTypes: {
+		size: {
+			description: "Size of the field: small `s` (36px) or large `m` (40px).",
+			options: ["s", "m"],
+			control: { type: "radio" },
+			table: {
+				category: "ifx-multiselect props",
+				defaultValue: { summary: "m" },
+				type: { summary: '"s" | "m"' },
+			},
+		},
 		// Function
 		disabled: {
 			description: "Disable the input field.",
@@ -445,6 +456,7 @@ export default {
 const SlotBasedTemplate = (args: any) => {
 	const template = html`<ifx-multiselect
 		name="${args.name}"
+		size="${args.size}"
 		?disabled="${args.disabled}"
 		?read-only="${args.readOnly}"
 		?required="${args.required}"
@@ -661,6 +673,7 @@ Default.parameters = {
 export const Grouped: any = {
 	render: (args: any) => html`
 		<ifx-multiselect
+			size=${args.size}
 			?disabled=${args.disabled}
 			?required=${args.required}
 			?read-only=${args.readOnly}
@@ -700,6 +713,7 @@ export const Grouped: any = {
 const FlatTemplate = (args:any) => {
 	const template = html`<ifx-multiselect
   name='${args.name}'
+	size='${args.size}'
 	?disabled=${args.disabled}
 	?required=${args.required}
 	?read-only=${args.readOnly}
@@ -787,6 +801,7 @@ AppendToBody.parameters = {
 const SeparatorDefaultTemplate = (args:any) => {
 	const template = html`<ifx-multiselect
   name='${args.name}'
+  size='${args.size}'
 	?disabled=${args.disabled}
   ?required='${args.required}'
   ?read-only=${args.readOnly}
@@ -924,6 +939,7 @@ export const SeparatorDefault = SeparatorDefaultTemplate.bind({});
 const SeparatorSingleLevelTemplate = (args:any) => {
 	const template = html`<ifx-multiselect
       name='multiselect'
+      size='${args.size}'
 	?disabled=${args.disabled}
       ?required=${args.required}
       ?read-only=${args.readOnly}

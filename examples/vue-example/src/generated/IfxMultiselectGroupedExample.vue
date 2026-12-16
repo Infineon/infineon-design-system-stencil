@@ -37,6 +37,7 @@ ${'</'}script>
 <template>
   <div>
     <ifx-multiselect
+      size="m"
       required=""
       label="KPIs"
       placeholder="Select KPIs..."
@@ -93,6 +94,7 @@ ${'</'}template>`;
 <template>
   <div>
     <ifx-multiselect
+      size="m"
       required=""
       label="KPIs"
       placeholder="Select KPIs..."

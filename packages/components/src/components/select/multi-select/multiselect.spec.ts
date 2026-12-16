@@ -55,8 +55,8 @@ describe("ifx-multiselect", () => {
 		});
 
 		expect(page.root).toBeTruthy();
-		// Check attributes directly instead of properties
-		expect(page.root.getAttribute("size") || "medium").toBe("medium");
+		expect(page.rootInstance.size).toBe("m");
+		expect(page.root.shadowRoot.querySelector(".ifx-multiselect-container").classList.contains("medium-select"),).toBe(true);
 		expect(page.root.hasAttribute("disabled")).toBe(false);
 	});
 
@@ -116,10 +116,11 @@ describe("ifx-multiselect", () => {
 	it("handles different sizes", async () => {
 		const page = await newSpecPage({
 			components: [Multiselect],
-			html: `<ifx-multiselect size="small"></ifx-multiselect>`,
+			html: `<ifx-multiselect size="s"></ifx-multiselect>`,
 		});
 
-		expect(page.root.getAttribute("size")).toBe("small");
+		expect(page.root.getAttribute("size")).toBe("s");
+		expect(page.root.shadowRoot.querySelector(".ifx-multiselect-container").classList.contains("small-select"),).toBe(true);
 	});
 
 	it("handles disabled state", async () => {

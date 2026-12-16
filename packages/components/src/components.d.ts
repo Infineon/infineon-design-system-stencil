@@ -1273,6 +1273,11 @@ export namespace Components {
           * @default true
          */
         "showSelectAll": boolean;
+        /**
+          * Size of the multi-select field: `'s'` (36px) or `'m'` (40px).
+          * @default "m"
+         */
+        "size": "s" | "m";
     }
     /**
      * Visually and semantically groups multiselect options under a heading.
@@ -5946,6 +5951,11 @@ declare namespace LocalJSX {
           * @default true
          */
         "showSelectAll"?: boolean;
+        /**
+          * Size of the multi-select field: `'s'` (36px) or `'m'` (40px).
+          * @default "m"
+         */
+        "size"?: "s" | "m";
     }
     /**
      * Visually and semantically groups multiselect options under a heading.
@@ -7985,6 +7995,7 @@ declare namespace LocalJSX {
     }
     interface IfxMultiselectAttributes {
         "name": string;
+        "size": "s" | "m";
         "disabled": boolean;
         "readOnly": boolean;
         "required": boolean;

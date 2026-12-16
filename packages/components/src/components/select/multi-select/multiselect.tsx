@@ -37,6 +37,9 @@ export class Multiselect {
 	/** Name of the multi-select field (used in forms). */
 	@Prop() readonly name: string;
 
+	/** Size of the multi-select field: `'s'` (36px) or `'m'` (40px). */
+	@Prop() readonly size: "s" | "m" = "m";
+
 	/** If true, the multi-select is disabled and not interactive. */
 	@Prop({ reflect: true }) readonly disabled: boolean = false;
 	/** If true, the multi-select is read-only. */
@@ -1177,6 +1180,7 @@ export class Multiselect {
 
 	render() {
 		const hasSelections = this.persistentSelectedOptions.length > 0;
+		const sizeClass = this.size === "s" ? "small-select" : "medium-select";
 		const stateClass = this.readOnly
 			? "readOnly"
 			: this.internalError
@@ -1195,7 +1199,7 @@ export class Multiselect {
 
 		return (
 			<div
-				class={`ifx-multiselect-container ${stateClass}`}
+				class={`ifx-multiselect-container ${sizeClass} ${stateClass}`}
 				ref={(el) => (this.dropdownElement = el as HTMLElement)}
 			>
 				{
