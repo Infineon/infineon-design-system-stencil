@@ -19,6 +19,7 @@ export function IfxMultiselectGroupedExample() {
   return (
     <>
       <IfxMultiselect
+        size="m"
         required=""
         label="KPIs"
         placeholder="Select KPIs..."
@@ -95,6 +96,7 @@ export function IfxMultiselectExample() {
 
   return (
       <IfxMultiselect
+        size="m"
         required=""
         label="KPIs"
         placeholder="Select KPIs..."

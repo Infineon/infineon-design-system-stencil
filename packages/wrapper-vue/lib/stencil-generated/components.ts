@@ -605,6 +605,7 @@ export const IfxModal: StencilVueComponent<JSX.IfxModal, JSX.IfxModal["opened"]>
 
 export const IfxMultiselect: StencilVueComponent<JSX.IfxMultiselect> = /*@__PURE__*/ defineContainer<JSX.IfxMultiselect>('ifx-multiselect', defineIfxMultiselect, [
   'name',
+  'size',
   'disabled',
   'readOnly',
   'required',

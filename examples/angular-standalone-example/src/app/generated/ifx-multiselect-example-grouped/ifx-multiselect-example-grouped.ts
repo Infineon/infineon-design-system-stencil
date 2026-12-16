@@ -34,6 +34,7 @@ export class IfxMultiselectGroupedExample {
   }
 }`;
   protected readonly htmlCode = `  &lt;ifx-multiselect
+    size=&quot;m&quot;
     [required]=&quot;true&quot;
     label=&quot;KPIs&quot;
     placeholder=&quot;Select KPIs...&quot;

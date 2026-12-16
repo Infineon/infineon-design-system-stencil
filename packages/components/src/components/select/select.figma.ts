@@ -80,6 +80,7 @@ figma.connect(
         false: { text: undefined }
       }),
       placeholder: figma.string('Placeholder Text'),
+      size: figma.enum("Size", { Small: "s", Large: "m" }),
       disabled: figma.enum('State', {
         "Disabled": true,
       }),
@@ -91,6 +92,7 @@ figma.connect(
       label,
       caption,
       placeholder,
+      size,
       disabled,
       error,
     }) => html`
@@ -99,6 +101,7 @@ figma.connect(
         label="${label.text}"
         caption="${caption.text}"
         placeholder="${placeholder}"
+        size="${size}"
         disabled="${disabled}"
         error="${error}"
         show-search="true"

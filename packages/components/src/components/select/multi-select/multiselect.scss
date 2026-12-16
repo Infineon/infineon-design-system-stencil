@@ -102,9 +102,26 @@
     cursor: pointer;
   }
 
-  &.error
+  &.small-select .ifx-multiselect-wrapper {
+    height: tokens.$ifxSize450;
+    padding: tokens.$ifxSpace100 tokens.$ifxSpace200;
+    font-size: tokens.$ifxFontSizeS;
+    line-height: tokens.$ifxLineHeightS;
+  }
 
-  .ifx-label-wrapper {
+  &.medium-select .ifx-multiselect-wrapper {
+    height: tokens.$ifxSize500;
+    padding: tokens.$ifxSpace100 tokens.$ifxSpace200;
+    font-size: tokens.$ifxFontSizeM;
+    line-height: tokens.$ifxLineHeightM;
+  }
+
+  &.small-select .ifx-multiselect-dropdown-controls .control-item {
+    font-size: tokens.$ifxFontSizeS;
+    line-height: tokens.$ifxLineHeightS;
+  }
+
+  &.error .ifx-label-wrapper {
     color: tokens.$ifxColorRed500;
   }
 
@@ -270,7 +287,6 @@
 
     &.placeholder:not(.disabled) {
       color: tokens.$ifxColorEngineering400;
-      font-size: 16px;
     }
   }
 
@@ -556,4 +572,22 @@
   padding-left: tokens.$ifxSpace200;
   padding-right: tokens.$ifxSpace200;
   display: none;
+}
+
+.ifx-multiselect-container.small-select
+  .ifx-multiselect-options
+  slot::slotted(ifx-multiselect-option) {
+  --ifx-multiselect-option-height: #{tokens.$ifxSize450};
+  --ifx-multiselect-option-padding-block: #{tokens.$ifxSpace100};
+  --ifx-multiselect-option-font-size: #{tokens.$ifxFontSizeS};
+  --ifx-multiselect-option-line-height: #{tokens.$ifxLineHeightS};
+}
+
+.ifx-multiselect-container.medium-select
+  .ifx-multiselect-options
+  slot::slotted(ifx-multiselect-option) {
+  --ifx-multiselect-option-height: #{tokens.$ifxSize500};
+  --ifx-multiselect-option-padding-block: #{tokens.$ifxSpace100};
+  --ifx-multiselect-option-font-size: #{tokens.$ifxFontSizeM};
+  --ifx-multiselect-option-line-height: #{tokens.$ifxLineHeightM};
 }
