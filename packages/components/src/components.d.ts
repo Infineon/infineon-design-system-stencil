@@ -189,6 +189,10 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
+          * Optional filename or download hint for the linked resource.
+         */
+        "download": string;
+        /**
           * If true, button stretches to fill the available width.
           * @default false
          */
@@ -1127,6 +1131,11 @@ export namespace Components {
     }
     interface IfxMultiselect {
         /**
+          * Renders the dropdown in the top layer so parent clipping can't cut it off.
+          * @default false
+         */
+        "appendToBody": boolean;
+        /**
           * ARIA label for the “Clear all” button.
           * @default "Clear all selections"
          */
@@ -1689,6 +1698,11 @@ export namespace Components {
          */
         "showCloseButton": boolean;
         /**
+          * Show the clear icon when there is a non-empty value.
+          * @default false
+         */
+        "showDeleteIcon": boolean;
+        /**
           * Current input value of the search field. This is updated when the field emits input events.
          */
         "value": string | undefined;
@@ -1873,6 +1887,11 @@ export namespace Components {
      * slot-based architecture mirroring `ifx-multiselect`.
      */
     interface IfxSelect {
+        /**
+          * Renders the dropdown in the top layer so parent clipping can't cut it off.
+          * @default false
+         */
+        "appendToBody": boolean;
         /**
           * ARIA label for the clear button.
           * @default "Clear selection"
@@ -4718,6 +4737,10 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * Optional filename or download hint for the linked resource.
+         */
+        "download"?: string;
+        /**
           * If true, button stretches to fill the available width.
           * @default false
          */
@@ -5779,6 +5802,11 @@ declare namespace LocalJSX {
     }
     interface IfxMultiselect {
         /**
+          * Renders the dropdown in the top layer so parent clipping can't cut it off.
+          * @default false
+         */
+        "appendToBody"?: boolean;
+        /**
           * ARIA label for the “Clear all” button.
           * @default "Clear all selections"
          */
@@ -6317,6 +6345,11 @@ declare namespace LocalJSX {
          */
         "showCloseButton"?: boolean;
         /**
+          * Show the clear icon when there is a non-empty value.
+          * @default false
+         */
+        "showDeleteIcon"?: boolean;
+        /**
           * Current input value of the search field. This is updated when the field emits input events.
          */
         "value"?: string | undefined;
@@ -6532,6 +6565,11 @@ declare namespace LocalJSX {
      * slot-based architecture mirroring `ifx-multiselect`.
      */
     interface IfxSelect {
+        /**
+          * Renders the dropdown in the top layer so parent clipping can't cut it off.
+          * @default false
+         */
+        "appendToBody"?: boolean;
         /**
           * ARIA label for the clear button.
           * @default "Clear selection"
@@ -7741,6 +7779,7 @@ declare namespace LocalJSX {
         "type": "button" | "submit" | "reset";
         "fullWidth": boolean;
         "ariaLabelText": string | null;
+        "download": string;
     }
     interface IfxCardAttributes {
         "direction": "horizontal" | "vertical";
@@ -7987,6 +8026,7 @@ declare namespace LocalJSX {
         "ariaSelectAllLabel": string;
         "ariaExpandAllLabel": string;
         "ariaCollapseAllLabel": string;
+        "appendToBody": boolean;
     }
     interface IfxMultiselectGroupAttributes {
         "label": string;
@@ -8077,6 +8117,7 @@ declare namespace LocalJSX {
         "maxlength": number;
         "autocomplete": string;
         "showCloseButton": boolean;
+        "showDeleteIcon": boolean;
     }
     interface IfxSearchFieldAttributes {
         "value": string;
@@ -8137,6 +8178,7 @@ declare namespace LocalJSX {
         "ariaClearLabel": string;
         "ariaSelectLabelledBy": string;
         "ariaSelectDescribedBy": string;
+        "appendToBody": boolean;
     }
     interface IfxSelectGroupAttributes {
         "label": string;

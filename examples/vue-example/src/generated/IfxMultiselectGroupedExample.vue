@@ -37,12 +37,12 @@ ${'</'}script>
 <template>
   <div>
     <ifx-multiselect
+      required=""
       label="KPIs"
       placeholder="Select KPIs..."
       name="multiselect"
       :disabled="false"
       :read-only="false"
-      :required="true"
       :show-search="true"
       :show-select-all="true"
       :show-expand-collapse="true"
@@ -64,6 +64,7 @@ ${'</'}script>
       aria-select-all-label="Select all options"
       aria-expand-all-label="Expand all categories"
       aria-collapse-all-label="Collapse all categories"
+      :append-to-body="false"
       @ifxClear="handleClear"
       @ifxOpen="handleOpen"
       @ifxSelect="handleSelect">
@@ -92,12 +93,12 @@ ${'</'}template>`;
 <template>
   <div>
     <ifx-multiselect
+      required=""
       label="KPIs"
       placeholder="Select KPIs..."
       name="multiselect"
       :disabled="false"
       :read-only="false"
-      :required="true"
       :show-search="true"
       :show-select-all="true"
       :show-expand-collapse="true"
@@ -119,6 +120,7 @@ ${'</'}template>`;
       aria-select-all-label="Select all options"
       aria-expand-all-label="Expand all categories"
       aria-collapse-all-label="Collapse all categories"
+      :append-to-body="false"
       @ifxClear="handleClear"
       @ifxOpen="handleOpen"
       @ifxSelect="handleSelect">

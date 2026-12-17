@@ -117,10 +117,6 @@ export class DatePicker {
   @Method()
   async clear() {
     this.internalValue = "";
-    const input = this.getInput();
-    if (input) {
-      input.classList.remove("has-value");
-    }
     if (this.type === "datetime-local") {
       this.ifxDate.emit({
         day: null,
@@ -162,9 +158,6 @@ export class DatePicker {
       }
       return;
     }
-
-    const input = this.getInput();
-    input.classList.add("has-value");
 
     //this.internals.setFormValue(selectedDate.toISOString().substring(0,10))
     if (this.type === "datetime-local") {
@@ -247,8 +240,8 @@ export class DatePicker {
           <input
             type={this.type}
             autocomplete={this.autocomplete}
-            class={`date__picker-input ${this.readOnly ? "readOnly" : ""} ${!this.readOnly && this.error ? "error" : ""} ${
-              !this.readOnly && this.success ? "success" : ""
+            class={`date__picker-input ${this.internalValue ? "has-value" : ""} ${this.readOnly ? "readOnly" : ""} ${!this.readOnly && this.error ? "error" : ""} ${
+            !this.readOnly && this.success ? "success" : ""
             }`}
             disabled={!this.readOnly && !this.error && this.disabled ? true : undefined}
             readOnly={this.readOnly}

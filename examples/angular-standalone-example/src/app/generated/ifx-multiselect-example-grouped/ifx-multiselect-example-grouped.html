@@ -1,10 +1,10 @@
   <ifx-multiselect
+    [required]="true"
     label="KPIs"
     placeholder="Select KPIs..."
     name="multiselect"
     [disabled]="false"
     [readOnly]="false"
-    [required]="true"
     [showSearch]="true"
     [showSelectAll]="true"
     [showExpandCollapse]="true"
@@ -26,6 +26,7 @@
     aria-select-all-label="Select all options"
     aria-expand-all-label="Expand all categories"
     aria-collapse-all-label="Collapse all categories"
+    [appendToBody]="false"
     (ifxClear)="handleClear($any($event))"
     (ifxOpen)="handleOpen($any($event))"
     (ifxSelect)="handleSelect($any($event))">
