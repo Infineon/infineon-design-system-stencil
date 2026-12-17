@@ -19,6 +19,7 @@ export default {
 		url: "",
 		target: "_blank",
 		ariaLabelText: "Button",
+		download: "",
 	},
 
 	argTypes: {
@@ -117,6 +118,15 @@ export default {
 				},
 			},
 		},
+		download: {
+			description: "Sets the download attribute",
+			table: {
+				category: "ifx-button props",
+				defaultValue: {
+					summary: "string",
+				},
+			},
+		},
 		iconPosition: {
 			description:
 				"Determines the position of an icon within the button if an icon is used.",
@@ -175,7 +185,8 @@ const DefaultTemplate = (args:any) =>
 		target="${args.target}"
 		theme="${args.theme}"
 		?full-width="${args.fullWidth}"
-		${args.href ? html`href="${args.url}"` : ""}
+		download="${args.download}"
+		href=${args.href ? args.url : ""}
 	>
 		${args.icon && args.iconPosition.toUpperCase() === "LEFT"
 			? html`<ifx-icon icon="${args.icon}"></ifx-icon>`

@@ -190,7 +190,8 @@ export const IfxButton: StencilVueComponent<JSX.IfxButton> = /*@__PURE__*/ defin
   'target',
   'type',
   'fullWidth',
-  'ariaLabelText'
+  'ariaLabelText',
+  'download'
 ]);
 
 
@@ -637,6 +638,7 @@ export const IfxMultiselect: StencilVueComponent<JSX.IfxMultiselect> = /*@__PURE
   'ariaSelectAllLabel',
   'ariaExpandAllLabel',
   'ariaCollapseAllLabel',
+  'appendToBody',
   'ifxSelect',
   'ifxOpen',
   'ifxClear'
@@ -788,6 +790,7 @@ export const IfxSearchBar: StencilVueComponent<JSX.IfxSearchBar, JSX.IfxSearchBa
   'maxlength',
   'autocomplete',
   'showCloseButton',
+  'showDeleteIcon',
   'ifxInput',
   'ifxOpen'
 ], [
@@ -883,6 +886,7 @@ export const IfxSelect: StencilVueComponent<JSX.IfxSelect, JSX.IfxSelect["value"
   'ariaSelectLabelledBy',
   'ariaSelectDescribedBy',
   'options',
+  'appendToBody',
   'ifxSelect',
   'ifxClear',
   'ifxInput',

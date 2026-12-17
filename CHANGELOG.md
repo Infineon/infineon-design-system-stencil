@@ -1,3 +1,107 @@
+# v42.8.1 (Wed Dec 16 2026)
+
+#### 🐛 Bug Fix
+
+- Single-select : fixes error state style inconsistencies, and renames high-reliablity-16 icon to high-reliability-16 [#2649](https://github.com/Infineon/infineon-design-system-stencil/pull/2649) ([@sofiacarvalho-ifx](https://github.com/sofiacarvalho-ifx) [@tishoyanchev](https://github.com/tishoyanchev))
+
+#### Authors: 2
+
+- [@sofiacarvalho-ifx](https://github.com/sofiacarvalho-ifx)
+- Tisho Yanchev ([@tishoyanchev](https://github.com/tishoyanchev))
+
+---
+
+# v42.8.0 (Tue Dec 15 2026)
+
+#### 🚀 Enhancement
+
+- Multiselect: number indicator icon now opens a the menu containing only the selected options [#2594](https://github.com/Infineon/infineon-design-system-stencil/pull/2594) ([@sofiacarvalho-ifx](https://github.com/sofiacarvalho-ifx) [@tishoyanchev](https://github.com/tishoyanchev))
+
+#### Authors: 2
+
+- [@sofiacarvalho-ifx](https://github.com/sofiacarvalho-ifx)
+- Tisho Yanchev ([@tishoyanchev](https://github.com/tishoyanchev))
+
+---
+
+# v42.7.0 (Wed Dec 09 2026)
+
+#### 🚀 Enhancement
+
+- Search-bar: implements show-delete-icon prop [#2645](https://github.com/Infineon/infineon-design-system-stencil/pull/2645) ([@joaoaraujo-pt](https://github.com/joaoaraujo-pt) [@tishoyanchev](https://github.com/tishoyanchev))
+
+#### 🐛 Bug Fix
+
+- Fixes workflow syntax error [#2642](https://github.com/Infineon/infineon-design-system-stencil/pull/2642) ([@tishoyanchev](https://github.com/tishoyanchev))
+
+#### Authors: 2
+
+- João Araújo ([@joaoaraujo-pt](https://github.com/joaoaraujo-pt))
+- Tisho Yanchev ([@tishoyanchev](https://github.com/tishoyanchev))
+
+---
+
+# v42.6.0 (Fri Dec 04 2026)
+
+#### 🚀 Enhancement
+
+- Button: implement download prop [#2638](https://github.com/Infineon/infineon-design-system-stencil/pull/2638) ([@joaoaraujo-pt](https://github.com/joaoaraujo-pt) [@tishoyanchev](https://github.com/tishoyanchev))
+
+#### Authors: 2
+
+- João Araújo ([@joaoaraujo-pt](https://github.com/joaoaraujo-pt))
+- Tisho Yanchev ([@tishoyanchev](https://github.com/tishoyanchev))
+
+---
+
+# v42.5.0 (Thu Dec 03 2026)
+
+#### 🚀 Enhancement
+
+- Implements append-to-body prop to Single and Multi-select components to prevent menu from getting clipped inside overflow-constrained containers [#2629](https://github.com/Infineon/infineon-design-system-stencil/pull/2629) ([@tishoyanchev](https://github.com/tishoyanchev))
+
+#### Authors: 1
+
+- Tisho Yanchev ([@tishoyanchev](https://github.com/tishoyanchev))
+
+---
+
+# v42.4.7 (Thu Dec 03 2026)
+
+#### 🐛 Bug Fix
+
+- Adds release messages to Teams channel [#2632](https://github.com/Infineon/infineon-design-system-stencil/pull/2632) ([@tishoyanchev](https://github.com/tishoyanchev))
+
+#### Authors: 1
+
+- Tisho Yanchev ([@tishoyanchev](https://github.com/tishoyanchev))
+
+---
+
+# v42.4.6 (Thu Nov 26 2026)
+
+#### 🐛 Bug Fix
+
+- Sidebar: Fixes overflow in Flex Layout bug [#2628](https://github.com/Infineon/infineon-design-system-stencil/pull/2628) ([@tishoyanchev](https://github.com/tishoyanchev))
+
+#### Authors: 1
+
+- Tisho Yanchev ([@tishoyanchev](https://github.com/tishoyanchev))
+
+---
+
+# v42.4.5 (Wed Nov 25 2026)
+
+#### 🐛 Bug Fix
+
+- Accordion: makes height re-sizing dynamic [#2627](https://github.com/Infineon/infineon-design-system-stencil/pull/2627) ([@tishoyanchev](https://github.com/tishoyanchev))
+
+#### Authors: 1
+
+- Tisho Yanchev ([@tishoyanchev](https://github.com/tishoyanchev))
+
+---
+
 # v42.4.4 (Tue Nov 17 2026)
 
 #### 🐛 Bug Fix

@@ -55,6 +55,11 @@ export class SearchBar {
 	@Prop() readonly showCloseButton: boolean = true;
 
 	/**
+	 * Show the clear icon when there is a non-empty value.
+	 */
+	@Prop() readonly showDeleteIcon: boolean = false;
+
+	/**
 	 * Emits when the search input value changes.
 	 */
 	@Event() ifxInput!: EventEmitter;
@@ -152,6 +157,7 @@ export class SearchBar {
 							disabled={this.disabled}
 							value={this.value}
 							maxlength={this.maxlength}
+							showDeleteIcon={this.showDeleteIcon}
 							onIfxInput={this.handleInput.bind(this)}
 						>
 							<ifx-icon icon="search-16" slot="search-icon"></ifx-icon>

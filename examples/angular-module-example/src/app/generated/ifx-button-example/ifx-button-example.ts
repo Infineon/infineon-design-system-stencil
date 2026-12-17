@@ -23,7 +23,8 @@ export class IfxButtonExample {}`;
     size=&quot;m&quot;
     target=&quot;_blank&quot;
     theme=&quot;default&quot;
+    download=&quot;&quot;
+    href=&quot;&quot;
     [fullWidth]=&quot;false&quot;
-    [disabled]=&quot;false&quot;
-    href=&quot;false&quot;&gt;Button&lt;/ifx-button&gt;`;
+    [disabled]=&quot;false&quot;&gt;Button&lt;/ifx-button&gt;`;
 }

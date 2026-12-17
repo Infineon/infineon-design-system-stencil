@@ -11,6 +11,7 @@
 | --------------- | ----------------- | ----------------------------------------------------------- | ---------------------------------------- | ----------- |
 | `ariaLabelText` | `aria-label-text` | Accessible label for screen readers when text is not enough | `string`                                 | `undefined` |
 | `disabled`      | `disabled`        | Wether the button is disabled and not clickable.            | `boolean`                                | `false`     |
+| `download`      | `download`        | Optional filename or download hint for the linked resource. | `string`                                 | `undefined` |
 | `fullWidth`     | `full-width`      | If true, button stretches to fill the available width.      | `boolean`                                | `false`     |
 | `href`          | `href`            | URL the Button should navigate to when clicked.             | `string`                                 | `undefined` |
 | `size`          | `size`            | Button size (xs, s, m, l).                                  | `string`                                 | `"m"`       |
