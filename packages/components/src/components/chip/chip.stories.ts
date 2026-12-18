@@ -223,7 +223,7 @@ const Template = (args: any) => {
 	wrapper.innerHTML = `
 <ifx-chip
 placeholder="${args.placeholder}"
-action-label="${args.actionLabel}"
+${args.variant === "action" && args.actionLabel != null && args.actionLabel !== "undefined" ? `action-label="${args.actionLabel}"` : ""}
 size="${args.size}"
 variant="${args.variant}"
 theme="${args.theme}"

@@ -114,7 +114,7 @@
 
 			&.chip__wrapper--selected {
 				background-color: tokens.$ifxColorBaseWhite;
-				border: 2px solid tokens.$ifxColorOcean500;
+				border: 3px solid tokens.$ifxColorOcean500;
 				color: tokens.$ifxColorOcean500;
 
 				&:focus-visible {

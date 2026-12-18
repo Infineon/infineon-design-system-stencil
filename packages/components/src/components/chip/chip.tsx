@@ -30,7 +30,6 @@ export class Chip {
 		currentSelection: Array<ChipItemSelectEvent>;
 		name: string;
 	}>;
-	@Event() ifxClick: EventEmitter<MouseEvent>;
 	/** Placeholder text */
 	@Prop() readonly placeholder: string = "";
 	/** Visible label for an action chip (`variant="action"`). Falls back to `placeholder` when not set. */
@@ -76,17 +75,12 @@ export class Chip {
 	private isActionable() {
 		return (
 			this.variant === "action" ||
-			this.href !== undefined ||
-			this.chip.hasAttribute("href") ||
+			Boolean(this.href) ||
 			this.getChipItems().length === 0
 		);
 	}
 
 	private get isSelectable(): boolean {
-		const selectableAttribute = this.chip.getAttribute("selectable");
-		if (selectableAttribute === "" || selectableAttribute === "false") {
-			return false;
-		}
 		return this.selectable;
 	}
 
@@ -406,14 +400,22 @@ export class Chip {
 		this.syncChipState();
 	}
 
-	private handleActionClick = (event: MouseEvent) => {
+	private handleActionClick() {
 		if (this.readOnly || this.disabled) return;
 
 		if (this.isSelectable) {
 			this.selected = !this.selected;
 		}
-		this.ifxClick.emit(event);
 	};
+
+	private handleActionKeyDown(event: KeyboardEvent) {
+        if (
+            (this.readOnly || this.disabled || !this.isSelectable) &&
+            (event.code === "Space" || event.code === "Enter")
+        ) {
+            event.preventDefault();
+        }
+    }
 
 	componentWillLoad() {
 		if (!this.isActionable()) {
@@ -483,7 +485,8 @@ async componentDidLoad() {
 						<button
 							type="button"
 							class={`${wrapperClass} chip__wrapper--action`}
-							onClick={this.handleActionClick}
+							onClick={() => this.handleActionClick()}
+							onKeyDown={(event) => this.handleActionKeyDown(event)}
 							tabIndex={this.disabled ? -1 : 0}
 							aria-label={this.ariaLabelText || undefined}
 							aria-pressed={this.isSelectable ? this.selected.toString() : undefined}
