@@ -30,7 +30,6 @@
 | Event       | Description                | Type                                                                                                                |
 | ----------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `ifxChange` | Fires on selection change. | `CustomEvent<{ previousSelection: ChipItemSelectEvent[]; currentSelection: ChipItemSelectEvent[]; name: string; }>` |
-| `ifxClick`  |                            | `CustomEvent<MouseEvent>`                                                                                           |
 
 
 ## Slots

@@ -3423,7 +3423,6 @@ declare global {
 		currentSelection: Array<ChipItemSelectEvent>;
 		name: string;
 	};
-        "ifxClick": MouseEvent;
     }
     interface HTMLIfxChipElement extends Components.IfxChip, HTMLStencilElement {
         addEventListener<K extends keyof HTMLIfxChipElementEventMap>(type: K, listener: (this: HTMLIfxChipElement, ev: IfxChipCustomEvent<HTMLIfxChipElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -4978,7 +4977,6 @@ declare namespace LocalJSX {
 		currentSelection: Array<ChipItemSelectEvent>;
 		name: string;
 	}>) => void;
-        "onIfxClick"?: (event: IfxChipCustomEvent<MouseEvent>) => void;
         /**
           * Placeholder text
           * @default ""

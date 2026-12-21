@@ -345,8 +345,7 @@ export const IfxCheckboxGroup: StencilReactComponent<IfxCheckboxGroupElement, If
 });
 
 export type IfxChipEvents = {
-  onIfxChange: EventName<IfxChipCustomEvent<{ previousSelection: Array<ChipItemSelectEvent>; currentSelection: Array<ChipItemSelectEvent>; name: string; }>>,
-  onIfxClick: EventName<IfxChipCustomEvent<MouseEvent>>
+  onIfxChange: EventName<IfxChipCustomEvent<{ previousSelection: Array<ChipItemSelectEvent>; currentSelection: Array<ChipItemSelectEvent>; name: string; }>>
 };
 
 export const IfxChip: StencilReactComponent<IfxChipElement, IfxChipEvents, Components.IfxChip> = /*@__PURE__*/ createComponent<IfxChipElement, IfxChipEvents, Components.IfxChip>({
@@ -355,8 +354,7 @@ export const IfxChip: StencilReactComponent<IfxChipElement, IfxChipEvents, Compo
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
-      onIfxChange: 'ifxChange',
-      onIfxClick: 'ifxClick'
+      onIfxChange: 'ifxChange'
     } as IfxChipEvents,
     defineCustomElement: defineIfxChip,
 });

@@ -611,12 +611,11 @@ export declare interface IfxCheckboxGroup extends Components.IfxCheckboxGroup {}
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['actionLabel', 'ariaLabelText', 'disabled', 'href', 'icon', 'placeholder', 'readOnly', 'selectable', 'selected', 'size', 'target', 'theme', 'value', 'variant'],
-  outputs: ['ifxChange', 'ifxClick'],
+  outputs: ['ifxChange'],
 })
 export class IfxChip {
   protected el: HTMLIfxChipElement;
   @Output() ifxChange = new EventEmitter<IfxChipCustomEvent<{ previousSelection: Array<IIfxChipChipItemSelectEvent>; currentSelection: Array<IIfxChipChipItemSelectEvent>; name: string; }>>();
-  @Output() ifxClick = new EventEmitter<IfxChipCustomEvent<MouseEvent>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -632,8 +631,6 @@ export declare interface IfxChip extends Components.IfxChip {
    * Fires on selection change.
    */
   ifxChange: EventEmitter<IfxChipCustomEvent<{ previousSelection: Array<IIfxChipChipItemSelectEvent>; currentSelection: Array<IIfxChipChipItemSelectEvent>; name: string; }>>;
-
-  ifxClick: EventEmitter<IfxChipCustomEvent<MouseEvent>>;
 }
 
 

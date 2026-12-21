@@ -273,11 +273,9 @@ export const IfxChip: StencilVueComponent<JSX.IfxChip> = /*@__PURE__*/ defineCon
   'icon',
   'selectable',
   'selected',
-  'ifxChange',
-  'ifxClick'
+  'ifxChange'
 ], [
-  'ifxChange',
-  'ifxClick'
+  'ifxChange'
 ]);
 
 
