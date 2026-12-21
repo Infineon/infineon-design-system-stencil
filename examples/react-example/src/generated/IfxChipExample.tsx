@@ -20,9 +20,14 @@ export function IfxChipExample() {
         theme="outlined"
         icon=""
         ariaLabel="Chip"
+        actionLabel=""
+        href=""
+        target="_blank"
         readOnly={false}
+        selected={false}
         value="Item Value"
         disabled={false}
+        selectable={true}
         onIfxChange={handleChange}>
         <IfxChipItem
           value="Item Value 1"
@@ -68,9 +73,14 @@ export function IfxChipExample() {
         theme="outlined"
         icon=""
         ariaLabel="Chip"
+        actionLabel=""
+        href=""
+        target="_blank"
         readOnly={false}
+        selected={false}
         value="Item Value"
         disabled={false}
+        selectable={true}
         onIfxChange={handleChange}>
         <IfxChipItem
           value="Item Value 1"

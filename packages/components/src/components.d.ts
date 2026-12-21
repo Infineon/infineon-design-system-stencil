@@ -393,6 +393,11 @@ export namespace Components {
     }
     interface IfxChip {
         /**
+          * Visible label for an action chip (`variant="action"`). Falls back to `placeholder` when not set.
+          * @default ""
+         */
+        "actionLabel": string;
+        /**
           * ARIA Label text
          */
         "ariaLabelText": string | null;
@@ -401,6 +406,10 @@ export namespace Components {
           * @default false
          */
         "disabled": boolean;
+        /**
+          * URL navigated to. When set, the chip renders as a link.
+         */
+        "href": string;
         /**
           * Sets Icon
           * @default ""
@@ -417,10 +426,25 @@ export namespace Components {
          */
         "readOnly": boolean;
         /**
+          * Makes an action chip toggle its selected state when activated.
+          * @default false
+         */
+        "selectable": boolean;
+        /**
+          * Whether a selectable action chip is selected.
+          * @default false
+         */
+        "selected": boolean;
+        /**
           * Component size
           * @default "medium"
          */
         "size": "small" | "medium" | "large";
+        /**
+          * Browsing context used for navigation.
+          * @default "_blank"
+         */
+        "target": "_self" | "_blank" | "_parent";
         /**
           * Visual theme
           * @default "outlined"
@@ -435,7 +459,7 @@ export namespace Components {
           * Selection mode
           * @default "single"
          */
-        "variant": "single" | "multi";
+        "variant": "single" | "multi" | "action";
     }
     interface IfxChipItem {
         /**
@@ -4923,6 +4947,11 @@ declare namespace LocalJSX {
     }
     interface IfxChip {
         /**
+          * Visible label for an action chip (`variant="action"`). Falls back to `placeholder` when not set.
+          * @default ""
+         */
+        "actionLabel"?: string;
+        /**
           * ARIA Label text
          */
         "ariaLabelText"?: string | null;
@@ -4931,6 +4960,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * URL navigated to. When set, the chip renders as a link.
+         */
+        "href"?: string;
         /**
           * Sets Icon
           * @default ""
@@ -4955,10 +4988,25 @@ declare namespace LocalJSX {
          */
         "readOnly"?: boolean;
         /**
+          * Makes an action chip toggle its selected state when activated.
+          * @default false
+         */
+        "selectable"?: boolean;
+        /**
+          * Whether a selectable action chip is selected.
+          * @default false
+         */
+        "selected"?: boolean;
+        /**
           * Component size
           * @default "medium"
          */
         "size"?: "small" | "medium" | "large";
+        /**
+          * Browsing context used for navigation.
+          * @default "_blank"
+         */
+        "target"?: "_self" | "_blank" | "_parent";
         /**
           * Visual theme
           * @default "outlined"
@@ -4973,7 +5021,7 @@ declare namespace LocalJSX {
           * Selection mode
           * @default "single"
          */
-        "variant"?: "single" | "multi";
+        "variant"?: "single" | "multi" | "action";
     }
     interface IfxChipItem {
         /**
@@ -7802,14 +7850,19 @@ declare namespace LocalJSX {
     }
     interface IfxChipAttributes {
         "placeholder": string;
+        "actionLabel": string;
         "size": "small" | "medium" | "large";
         "value": Array<string> | string;
-        "variant": "single" | "multi";
+        "variant": "single" | "multi" | "action";
+        "href": string;
+        "target": "_self" | "_blank" | "_parent";
         "theme": "outlined" | "filled-light" | "filled-dark";
         "readOnly": boolean;
         "ariaLabelText": string | null;
         "disabled": boolean;
         "icon": string;
+        "selectable": boolean;
+        "selected": boolean;
     }
     interface IfxChipItemAttributes {
         "value": string;

@@ -171,7 +171,7 @@ describe("ifx-multiselect", () => {
 		);
 		selectedChip.shadowRoot
 			.querySelector(".wrapper__unselect-button")
-			.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+			?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
 
 		component.selectAll();
 		component.expandAll();

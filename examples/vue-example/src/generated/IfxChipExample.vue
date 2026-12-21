@@ -33,9 +33,14 @@ ${'</'}script>
       theme="outlined"
       icon=""
       aria-label="Chip"
+      action-label=""
+      href=""
+      target="_blank"
       :read-only="false"
+      :selected="false"
       value="Item Value"
       :disabled="false"
+      :selectable="true"
       @ifxChange="handleChange">
       <ifx-chip-item
         value="Item Value 1"
@@ -66,9 +71,14 @@ ${'</'}template>`;
       theme="outlined"
       icon=""
       aria-label="Chip"
+      action-label=""
+      href=""
+      target="_blank"
       :read-only="false"
+      :selected="false"
       value="Item Value"
       :disabled="false"
+      :selectable="true"
       @ifxChange="handleChange">
       <ifx-chip-item
         value="Item Value 1"

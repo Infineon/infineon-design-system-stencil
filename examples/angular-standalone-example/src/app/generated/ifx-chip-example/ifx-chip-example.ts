@@ -35,9 +35,14 @@ export class IfxChipExample {
     theme=&quot;outlined&quot;
     icon=&quot;&quot;
     aria-label=&quot;Chip&quot;
+    action-label=&quot;&quot;
+    href=&quot;&quot;
+    target=&quot;_blank&quot;
     [readOnly]=&quot;false&quot;
+    [selected]=&quot;false&quot;
     value=&quot;Item Value&quot;
     [disabled]=&quot;false&quot;
+    [selectable]=&quot;true&quot;
     (ifxChange)=&quot;handleChange(\$any(\$event))&quot;&gt;
     &lt;ifx-chip-item
       value=&quot;Item Value 1&quot;
