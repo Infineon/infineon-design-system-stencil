@@ -47,9 +47,15 @@ describe("ifx-chip", () => {
   it("renders a native anchor when href is set", async () => {
     const page = await newSpecPage({
       components: [Chip, ChipItem, MockInfineonIconStencil, MockInfineonIndicator],
-      html: `<ifx-chip placeholder="Visit Infineon" href="https://www.infineon.com/" target="_top" value="selected">
-               <ifx-chip-item value="option1">Option 1</ifx-chip-item>
-             </ifx-chip>`,
+      html: `<ifx-chip
+              placeholder="Visit Infineon"
+              variant="action"
+              href="https://www.infineon.com/"
+              target="_top"
+              value="selected"
+            >
+              <ifx-chip-item value="option1">Option 1</ifx-chip-item>
+            </ifx-chip>`,
     });
     const root = page.root!;
     const shadowRoot = root.shadowRoot!;
@@ -64,10 +70,27 @@ describe("ifx-chip", () => {
     expect(page.rootInstance.selectedOptions).toEqual([]);
   });
 
+  it("ignores href for the single variant when chip items are present", async () => {
+    const page = await newSpecPage({
+      components: [Chip, ChipItem, MockInfineonIconStencil, MockInfineonIndicator],
+      html: `<ifx-chip placeholder="Choose an option" href="https://www.infineon.com/">
+               <ifx-chip-item value="option1">Option 1</ifx-chip-item>
+             </ifx-chip>`,
+    });
+    const shadowRoot = page.root!.shadowRoot!;
+
+    expect(shadowRoot.querySelector("a")).toBeNull();
+    const wrapper = shadowRoot.querySelector<HTMLElement>(".chip__wrapper")!;
+    wrapper.click();
+    await page.waitForChanges();
+
+    expect(shadowRoot.querySelector(".chip__dropdown")).not.toBeNull();
+  });
+
   it("renders an action button when href is present but empty", async () => {
     const page = await newSpecPage({
       components: [Chip, ChipItem, MockInfineonIconStencil, MockInfineonIndicator],
-      html: `<ifx-chip placeholder="Run action" href="" value="selected">
+      html: `<ifx-chip placeholder="Run action" variant="action" href="" value="selected">
                <ifx-chip-item value="option1">Option 1</ifx-chip-item>
              </ifx-chip>`,
     });
@@ -151,10 +174,10 @@ describe("ifx-chip", () => {
     expect(page.rootInstance.selected).toBe(false);
   });
 
-  it("does not enable selection when selectable is an empty attribute", async () => {
+  it("does not enable selection when selectable is false", async () => {
     const page = await newSpecPage({
       components: [Chip, ChipItem, MockInfineonIconStencil, MockInfineonIndicator],
-      html: `<ifx-chip placeholder="Run action" variant="action" selectable=""></ifx-chip>`,
+      html: `<ifx-chip placeholder="Run action" variant="action" selectable="false"></ifx-chip>`,
     });
     const button = page.root!.shadowRoot!.querySelector<HTMLButtonElement>("button")!;
 
@@ -169,6 +192,20 @@ describe("ifx-chip", () => {
     const page = await newSpecPage({
       components: [Chip, ChipItem, MockInfineonIconStencil, MockInfineonIndicator],
       html: `<ifx-chip placeholder="Run action" variant="action" selectable="true"></ifx-chip>`,
+    });
+    const button = page.root!.shadowRoot!.querySelector<HTMLButtonElement>("button")!;
+
+    button.click();
+    await page.waitForChanges();
+
+    expect(page.rootInstance.selected).toBe(true);
+    expect(button.getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("enables selection when selectable is an empty boolean attribute", async () => {
+    const page = await newSpecPage({
+      components: [Chip, ChipItem, MockInfineonIconStencil, MockInfineonIndicator],
+      html: `<ifx-chip placeholder="Run action" variant="action" selectable=""></ifx-chip>`,
     });
     const button = page.root!.shadowRoot!.querySelector<HTMLButtonElement>("button")!;
 
@@ -202,7 +239,7 @@ describe("ifx-chip", () => {
   it("adds safe rel values for blank action targets", async () => {
     const page = await newSpecPage({
       components: [Chip, MockInfineonIconStencil, MockInfineonIndicator],
-      html: `<ifx-chip placeholder="Visit Infineon" href="https://www.infineon.com/" target="_blank"></ifx-chip>`,
+      html: `<ifx-chip placeholder="Visit Infineon" variant="action" href="https://www.infineon.com/" target="_blank"></ifx-chip>`,
     });
 
     expect(

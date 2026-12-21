@@ -75,7 +75,6 @@ export class Chip {
 	private isActionable() {
 		return (
 			this.variant === "action" ||
-			Boolean(this.href) ||
 			this.getChipItems().length === 0
 		);
 	}
@@ -461,7 +460,7 @@ async componentDidLoad() {
 			<Host onKeyDown={!this.isActionable() ? (event: KeyboardEvent) => this.handleKeyDown(event) : undefined}>
 			<div class="chip" part="chip">
 				{this.isActionable() ? (
-					this.href ? (
+					this.variant === "action" && this.href ? (
 						<a
 							class={`${wrapperClass} chip__wrapper--action`}
 							href={sanitizeHref(this.href)}
