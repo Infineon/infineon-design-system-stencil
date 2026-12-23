@@ -55,6 +55,12 @@
       display: none !important;
     }
 
+    .sidebar__nav-container {
+      & ::slotted(ifx-sidebar-separator[data-hide-in-collapsed]) {
+        display: none;
+      }
+    }
+
     .sidebar__nav-bar {
 
       .sidebar__nav-bar-logo {

@@ -1,6 +1,7 @@
 import { newSpecPage } from "jest-stencil-runner";
 import { Sidebar } from "./sidebar";
 import { SidebarItem } from "./sidebar-item";
+import { SidebarSeparator } from "./sidebar-seperator/sidebar-separator";
 import { SidebarTitle } from "./sidebar-title";
 
 global.MutationObserver = class MutationObserver {
@@ -444,6 +445,160 @@ describe("ifx-sidebar", () => {
 		// Test that items are still rendered but potentially with different styling
 		const sidebarItems = page.root.querySelectorAll("ifx-sidebar-item");
 		expect(sidebarItems.length).toBe(1);
+	});
+
+	it("keeps separators visible when collapsed if top-level items have icons", async () => {
+		const page = await newSpecPage({
+			components: [Sidebar, SidebarItem, SidebarSeparator],
+			html: `
+				<ifx-sidebar collapsed="true">
+					<ifx-sidebar-item icon="home-16">Home</ifx-sidebar-item>
+					<ifx-sidebar-separator></ifx-sidebar-separator>
+					<ifx-sidebar-item icon="settings-16">Settings</ifx-sidebar-item>
+				</ifx-sidebar>
+			`,
+		});
+
+		const separator = page.root.querySelector("ifx-sidebar-separator");
+		expect(separator.hasAttribute("data-hide-in-collapsed")).toBe(false);
+	});
+
+	it("hides separators when the icon is only inside a hidden section", async () => {
+		const page = await newSpecPage({
+			components: [Sidebar, SidebarItem, SidebarSeparator],
+			html: `
+				<ifx-sidebar collapsed="true">
+					<ifx-sidebar-item>
+						Section
+						<ifx-sidebar-item icon="home-16">Home</ifx-sidebar-item>
+					</ifx-sidebar-item>
+					<ifx-sidebar-separator></ifx-sidebar-separator>
+					<ifx-sidebar-item icon="settings-16">Settings</ifx-sidebar-item>
+				</ifx-sidebar>
+			`,
+		});
+
+		const separator = page.root.querySelector("ifx-sidebar-separator");
+		expect(separator.getAttribute("data-hide-in-collapsed")).toBe("true");
+	});
+
+	it("hides separators when collapsed if top-level items are text-only", async () => {
+		const page = await newSpecPage({
+			components: [Sidebar, SidebarItem, SidebarSeparator],
+			html: `
+				<ifx-sidebar collapsed="true">
+					<ifx-sidebar-item>Section</ifx-sidebar-item>
+					<ifx-sidebar-separator></ifx-sidebar-separator>
+					<ifx-sidebar-item>Another section</ifx-sidebar-item>
+				</ifx-sidebar>
+			`,
+		});
+
+		const separator = page.root.querySelector("ifx-sidebar-separator");
+		expect(separator.getAttribute("data-hide-in-collapsed")).toBe("true");
+	});
+
+	it("hides leading and trailing separators while keeping separators between icon groups", async () => {
+		const page = await newSpecPage({
+			components: [Sidebar, SidebarItem, SidebarSeparator],
+			html: `
+				<ifx-sidebar collapsed="true">
+					<ifx-sidebar-separator></ifx-sidebar-separator>
+					<ifx-sidebar-item icon="home-16">Home</ifx-sidebar-item>
+					<ifx-sidebar-separator></ifx-sidebar-separator>
+					<ifx-sidebar-item icon="settings-16">Settings</ifx-sidebar-item>
+					<ifx-sidebar-separator></ifx-sidebar-separator>
+				</ifx-sidebar>
+			`,
+		});
+
+		const separators = Array.from(
+			page.root.querySelectorAll("ifx-sidebar-separator"),
+		);
+		expect(separators[0].getAttribute("data-hide-in-collapsed")).toBe("true");
+		expect(separators[1].hasAttribute("data-hide-in-collapsed")).toBe(false);
+		expect(separators[2].getAttribute("data-hide-in-collapsed")).toBe("true");
+	});
+
+	it("evaluates each separator based on the visible icon items on both sides", async () => {
+		const page = await newSpecPage({
+			components: [Sidebar, SidebarItem, SidebarSeparator],
+			html: `
+				<ifx-sidebar collapsed="true">
+					<ifx-sidebar-item>Text only</ifx-sidebar-item>
+					<ifx-sidebar-separator></ifx-sidebar-separator>
+					<ifx-sidebar-item icon="home-16">Home</ifx-sidebar-item>
+					<ifx-sidebar-separator></ifx-sidebar-separator>
+					<ifx-sidebar-item icon="settings-16">Settings</ifx-sidebar-item>
+				</ifx-sidebar>
+			`,
+		});
+
+		const separators = Array.from(
+			page.root.querySelectorAll("ifx-sidebar-separator"),
+		);
+		const firstSeparator = separators[0];
+		const secondSeparator = separators[1];
+		expect(firstSeparator.getAttribute("data-hide-in-collapsed")).toBe("true");
+		expect(secondSeparator.hasAttribute("data-hide-in-collapsed")).toBe(false);
+	});
+
+	it("hides separators at section boundaries even when both sections have icons", async () => {
+		const page = await newSpecPage({
+			components: [Sidebar, SidebarItem, SidebarSeparator, SidebarTitle],
+			html: `
+				<ifx-sidebar collapsed="true">
+					<ifx-sidebar-item icon="home-16">Home</ifx-sidebar-item>
+					<ifx-sidebar-separator></ifx-sidebar-separator>
+					<ifx-sidebar-title show-in-collapsed="true">Tools</ifx-sidebar-title>
+					<ifx-sidebar-item icon="settings-16">Settings</ifx-sidebar-item>
+				</ifx-sidebar>
+			`,
+		});
+
+		const separator = page.root.querySelector("ifx-sidebar-separator");
+		expect(separator.getAttribute("data-hide-in-collapsed")).toBe("true");
+	});
+
+	it("keeps only one separator when consecutive separators divide icon items", async () => {
+		const page = await newSpecPage({
+			components: [Sidebar, SidebarItem, SidebarSeparator],
+			html: `
+				<ifx-sidebar collapsed="true">
+					<ifx-sidebar-item icon="home-16">Home</ifx-sidebar-item>
+					<ifx-sidebar-separator></ifx-sidebar-separator>
+					<ifx-sidebar-separator></ifx-sidebar-separator>
+					<ifx-sidebar-item icon="settings-16">Settings</ifx-sidebar-item>
+				</ifx-sidebar>
+			`,
+		});
+
+		const separators = Array.from(
+			page.root.querySelectorAll("ifx-sidebar-separator"),
+		);
+		expect(separators[0].hasAttribute("data-hide-in-collapsed")).toBe(false);
+		expect(separators[1].getAttribute("data-hide-in-collapsed")).toBe("true");
+	});
+
+	it("restores hidden separators when the sidebar expands", async () => {
+		const page = await newSpecPage({
+			components: [Sidebar, SidebarItem, SidebarSeparator],
+			html: `
+				<ifx-sidebar collapsed="true">
+					<ifx-sidebar-item>Text only</ifx-sidebar-item>
+					<ifx-sidebar-separator></ifx-sidebar-separator>
+					<ifx-sidebar-item>Another text item</ifx-sidebar-item>
+				</ifx-sidebar>
+			`,
+		});
+
+		const separator = page.root.querySelector("ifx-sidebar-separator");
+		expect(separator.hasAttribute("data-hide-in-collapsed")).toBe(true);
+
+		await page.rootInstance.expand();
+		await page.waitForChanges();
+
+		expect(separator.hasAttribute("data-hide-in-collapsed")).toBe(false);
 	});
 
 	it("maintains collapsed state after re-render", async () => {
