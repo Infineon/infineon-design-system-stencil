@@ -22,6 +22,486 @@
   </head>
 
   <body>
+<h2>HORIZONTAL</h2>
+<h3>Navbar actual logo</h3>
+<ifx-navbar show-logo-and-appname="true" logo-variant="original" application-name="Application name" fixed="false" logo-href="http://google.com"
+  logo-href-target="_self" logo-aria-label="Go to application home">
+  <ifx-navbar-item slot="left-item" icon="" target="_self" href="" hide-on-mobile="true">
+    Menu Item
+    <ifx-navbar-item icon="">
+      Layer 1 Nested Item 1
+      <ifx-navbar-item>
+        Layer 2 Nested Item 2
+        <ifx-navbar-item href="http://google.com" target="_blank">Link Layer 3 Nested Item 1</ifx-navbar-item>
+        <ifx-navbar-item>Layer 3 Nested Item 2</ifx-navbar-item>
+        <ifx-navbar-item>Layer 3 Nested Item 3</ifx-navbar-item>
+        <ifx-navbar-item>Layer 3 Nested Item 4</ifx-navbar-item>
+      </ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Nested Item 3</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Nested Item 4</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Nested Item 5</ifx-navbar-item>
+    </ifx-navbar-item>
 
+    <ifx-navbar-item>
+      Layer 1 Nested Item 2
+      <ifx-navbar-item>Layer 2 Item 1</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Item 2</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Item 3</ifx-navbar-item>
+    </ifx-navbar-item>
+
+    <ifx-navbar-item>Nested Item 3</ifx-navbar-item>
+
+    <ifx-navbar-item>
+      Layer 1 Nested Item 4
+      <ifx-navbar-item>Nested Item 4</ifx-navbar-item>
+    </ifx-navbar-item>
+
+  </ifx-navbar-item>
+
+  <ifx-navbar-item target="_self" slot="left-item" icon="" href="" show-label="true">
+    Menu Item
+  </ifx-navbar-item>
+
+  <ifx-navbar-item slot="left-item">
+    More
+    <ifx-navbar-item>Item1</ifx-navbar-item>
+    <ifx-navbar-item>Item2</ifx-navbar-item>
+  </ifx-navbar-item>
+
+  <ifx-search-bar slot="search-bar-left" is-open="false">
+  </ifx-search-bar>
+
+  <ifx-navbar-item slot="right-item" target="_blank" href="http://google.com" show-label="false" icon="image-16"
+    number-indicator="" hide-on-mobile="">
+  </ifx-navbar-item>
+  <ifx-navbar-item slot="right-item" ?hide-on-mobile="true" show-label="false" icon="image-16" dot-indicator="false">
+  </ifx-navbar-item>
+
+  <ifx-navbar-profile slot="right-item" href="" user-name="" image-url="" show-label="true" target="_self"
+    alt="profile image">
+  </ifx-navbar-profile>
+</ifx-navbar>
+
+<h3>Navbar alternative logo - black</h3>
+<ifx-navbar show-logo-and-appname="true" logo-variant="alternative" logo-fill="#1d1d1d" logo-orientation="horizontal" application-name="Application name" fixed="false" logo-href="http://google.com"
+  logo-href-target="_self" logo-aria-label="Go to application home">
+  <ifx-navbar-item slot="left-item" icon="" target="_self" href="" hide-on-mobile="true">
+    Menu Item
+    <ifx-navbar-item icon="">
+      Layer 1 Nested Item 1
+      <ifx-navbar-item>
+        Layer 2 Nested Item 2
+        <ifx-navbar-item href="http://google.com" target="_blank">Link Layer 3 Nested Item 1</ifx-navbar-item>
+        <ifx-navbar-item>Layer 3 Nested Item 2</ifx-navbar-item>
+        <ifx-navbar-item>Layer 3 Nested Item 3</ifx-navbar-item>
+        <ifx-navbar-item>Layer 3 Nested Item 4</ifx-navbar-item>
+      </ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Nested Item 3</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Nested Item 4</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Nested Item 5</ifx-navbar-item>
+    </ifx-navbar-item>
+
+    <ifx-navbar-item>
+      Layer 1 Nested Item 2
+      <ifx-navbar-item>Layer 2 Item 1</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Item 2</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Item 3</ifx-navbar-item>
+    </ifx-navbar-item>
+
+    <ifx-navbar-item>Nested Item 3</ifx-navbar-item>
+
+    <ifx-navbar-item>
+      Layer 1 Nested Item 4
+      <ifx-navbar-item>Nested Item 4</ifx-navbar-item>
+    </ifx-navbar-item>
+
+  </ifx-navbar-item>
+
+  <ifx-navbar-item target="_self" slot="left-item" icon="" href="" show-label="true">
+    Menu Item
+  </ifx-navbar-item>
+
+  <ifx-navbar-item slot="left-item">
+    More
+    <ifx-navbar-item>Item1</ifx-navbar-item>
+    <ifx-navbar-item>Item2</ifx-navbar-item>
+  </ifx-navbar-item>
+
+  <ifx-search-bar slot="search-bar-left" is-open="false">
+  </ifx-search-bar>
+
+  <ifx-navbar-item slot="right-item" target="_blank" href="http://google.com" show-label="false" icon="image-16"
+    number-indicator="" hide-on-mobile="">
+  </ifx-navbar-item>
+  <ifx-navbar-item slot="right-item" ?hide-on-mobile="true" show-label="false" icon="image-16" dot-indicator="false">
+  </ifx-navbar-item>
+
+  <ifx-navbar-profile slot="right-item" href="" user-name="" image-url="" show-label="true" target="_self"
+    alt="profile image">
+  </ifx-navbar-profile>
+</ifx-navbar>
+
+<h3>Navbar alternative logo - ocean</h3>
+<ifx-navbar show-logo-and-appname="true" logo-variant="alternative" logo-fill="#06534b" logo-orientation="horizontal" application-name="Application name" fixed="false" logo-href="http://google.com"
+  logo-href-target="_self" logo-aria-label="Go to application home">
+  <ifx-navbar-item slot="left-item" icon="" target="_self" href="" hide-on-mobile="true">
+    Menu Item
+    <ifx-navbar-item icon="">
+      Layer 1 Nested Item 1
+      <ifx-navbar-item>
+        Layer 2 Nested Item 2
+        <ifx-navbar-item href="http://google.com" target="_blank">Link Layer 3 Nested Item 1</ifx-navbar-item>
+        <ifx-navbar-item>Layer 3 Nested Item 2</ifx-navbar-item>
+        <ifx-navbar-item>Layer 3 Nested Item 3</ifx-navbar-item>
+        <ifx-navbar-item>Layer 3 Nested Item 4</ifx-navbar-item>
+      </ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Nested Item 3</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Nested Item 4</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Nested Item 5</ifx-navbar-item>
+    </ifx-navbar-item>
+
+    <ifx-navbar-item>
+      Layer 1 Nested Item 2
+      <ifx-navbar-item>Layer 2 Item 1</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Item 2</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Item 3</ifx-navbar-item>
+    </ifx-navbar-item>
+
+    <ifx-navbar-item>Nested Item 3</ifx-navbar-item>
+
+    <ifx-navbar-item>
+      Layer 1 Nested Item 4
+      <ifx-navbar-item>Nested Item 4</ifx-navbar-item>
+    </ifx-navbar-item>
+
+  </ifx-navbar-item>
+
+  <ifx-navbar-item target="_self" slot="left-item" icon="" href="" show-label="true">
+    Menu Item
+  </ifx-navbar-item>
+
+  <ifx-navbar-item slot="left-item">
+    More
+    <ifx-navbar-item>Item1</ifx-navbar-item>
+    <ifx-navbar-item>Item2</ifx-navbar-item>
+  </ifx-navbar-item>
+
+  <ifx-search-bar slot="search-bar-left" is-open="false">
+  </ifx-search-bar>
+
+  <ifx-navbar-item slot="right-item" target="_blank" href="http://google.com" show-label="false" icon="image-16"
+    number-indicator="" hide-on-mobile="">
+  </ifx-navbar-item>
+  <ifx-navbar-item slot="right-item" ?hide-on-mobile="true" show-label="false" icon="image-16" dot-indicator="false">
+  </ifx-navbar-item>
+
+  <ifx-navbar-profile slot="right-item" href="" user-name="" image-url="" show-label="true" target="_self"
+    alt="profile image">
+  </ifx-navbar-profile>
+</ifx-navbar>
+<p>
+
+
+<h2>VERTICAL</h2>
+<h3>Navbar alternative logo - black</h3>
+<ifx-navbar show-logo-and-appname="true" logo-variant="alternative" logo-fill="#1d1d1d" logo-orientation="vertical" application-name="Application name" fixed="false" logo-href="http://google.com"
+  logo-href-target="_self" logo-aria-label="Go to application home">
+  <ifx-navbar-item slot="left-item" icon="" target="_self" href="" hide-on-mobile="true">
+    Menu Item
+    <ifx-navbar-item icon="">
+      Layer 1 Nested Item 1
+      <ifx-navbar-item>
+        Layer 2 Nested Item 2
+        <ifx-navbar-item href="http://google.com" target="_blank">Link Layer 3 Nested Item 1</ifx-navbar-item>
+        <ifx-navbar-item>Layer 3 Nested Item 2</ifx-navbar-item>
+        <ifx-navbar-item>Layer 3 Nested Item 3</ifx-navbar-item>
+        <ifx-navbar-item>Layer 3 Nested Item 4</ifx-navbar-item>
+      </ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Nested Item 3</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Nested Item 4</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Nested Item 5</ifx-navbar-item>
+    </ifx-navbar-item>
+
+    <ifx-navbar-item>
+      Layer 1 Nested Item 2
+      <ifx-navbar-item>Layer 2 Item 1</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Item 2</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Item 3</ifx-navbar-item>
+    </ifx-navbar-item>
+
+    <ifx-navbar-item>Nested Item 3</ifx-navbar-item>
+
+    <ifx-navbar-item>
+      Layer 1 Nested Item 4
+      <ifx-navbar-item>Nested Item 4</ifx-navbar-item>
+    </ifx-navbar-item>
+
+  </ifx-navbar-item>
+
+  <ifx-navbar-item target="_self" slot="left-item" icon="" href="" show-label="true">
+    Menu Item
+  </ifx-navbar-item>
+
+  <ifx-navbar-item slot="left-item">
+    More
+    <ifx-navbar-item>Item1</ifx-navbar-item>
+    <ifx-navbar-item>Item2</ifx-navbar-item>
+  </ifx-navbar-item>
+
+  <ifx-search-bar slot="search-bar-left" is-open="false">
+  </ifx-search-bar>
+
+  <ifx-navbar-item slot="right-item" target="_blank" href="http://google.com" show-label="false" icon="image-16"
+    number-indicator="" hide-on-mobile="">
+  </ifx-navbar-item>
+  <ifx-navbar-item slot="right-item" ?hide-on-mobile="true" show-label="false" icon="image-16" dot-indicator="false">
+  </ifx-navbar-item>
+
+  <ifx-navbar-profile slot="right-item" href="" user-name="" image-url="" show-label="true" target="_self"
+    alt="profile image">
+  </ifx-navbar-profile>
+</ifx-navbar>
+
+<h3>Navbar alternative logo - ocean</h3>
+<ifx-navbar show-logo-and-appname="true" logo-variant="alternative" logo-fill="#06534b" logo-orientation="vertical" application-name="Application name" fixed="false" logo-href="http://google.com"
+  logo-href-target="_self" logo-aria-label="Go to application home">
+  <ifx-navbar-item slot="left-item" icon="" target="_self" href="" hide-on-mobile="true">
+    Menu Item
+    <ifx-navbar-item icon="">
+      Layer 1 Nested Item 1
+      <ifx-navbar-item>
+        Layer 2 Nested Item 2
+        <ifx-navbar-item href="http://google.com" target="_blank">Link Layer 3 Nested Item 1</ifx-navbar-item>
+        <ifx-navbar-item>Layer 3 Nested Item 2</ifx-navbar-item>
+        <ifx-navbar-item>Layer 3 Nested Item 3</ifx-navbar-item>
+        <ifx-navbar-item>Layer 3 Nested Item 4</ifx-navbar-item>
+      </ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Nested Item 3</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Nested Item 4</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Nested Item 5</ifx-navbar-item>
+    </ifx-navbar-item>
+
+    <ifx-navbar-item>
+      Layer 1 Nested Item 2
+      <ifx-navbar-item>Layer 2 Item 1</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Item 2</ifx-navbar-item>
+      <ifx-navbar-item>Layer 2 Item 3</ifx-navbar-item>
+    </ifx-navbar-item>
+
+    <ifx-navbar-item>Nested Item 3</ifx-navbar-item>
+
+    <ifx-navbar-item>
+      Layer 1 Nested Item 4
+      <ifx-navbar-item>Nested Item 4</ifx-navbar-item>
+    </ifx-navbar-item>
+
+  </ifx-navbar-item>
+
+  <ifx-navbar-item target="_self" slot="left-item" icon="" href="" show-label="true">
+    Menu Item
+  </ifx-navbar-item>
+
+  <ifx-navbar-item slot="left-item">
+    More
+    <ifx-navbar-item>Item1</ifx-navbar-item>
+    <ifx-navbar-item>Item2</ifx-navbar-item>
+  </ifx-navbar-item>
+
+  <ifx-search-bar slot="search-bar-left" is-open="false">
+  </ifx-search-bar>
+
+  <ifx-navbar-item slot="right-item" target="_blank" href="http://google.com" show-label="false" icon="image-16"
+    number-indicator="" hide-on-mobile="">
+  </ifx-navbar-item>
+  <ifx-navbar-item slot="right-item" ?hide-on-mobile="true" show-label="false" icon="image-16" dot-indicator="false">
+  </ifx-navbar-item>
+
+  <ifx-navbar-profile slot="right-item" href="" user-name="" image-url="" show-label="true" target="_self"
+    alt="profile image">
+  </ifx-navbar-profile>
+</ifx-navbar>
+
+
+<p>
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+</p>
+
+<h2>HORIZONTAL</h2>
+<h3>Sidebar original logo</h3>
+<ifx-sidebar logo-variant="original" application-name="Application Name" collapsible="false" collapsed="false" show-header="true"
+  show-footer="true" initial-collapse="true" terms-of-use="https://yourwebsite.com/terms"
+  imprint="https://yourwebsite.com/imprint" privacy-policy="https://yourwebsite.com/privacy-policy"
+  copyright-text="© 1999 - 2026 Infineon Technologies AG" position="left" fixed="false" logo-href="http://google.com"
+  logo-href-target="_self" footer-target="_blank">
+  <ifx-sidebar-title>Menu Items</ifx-sidebar-title>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item>
+    Section
+    <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+      Item</ifx-sidebar-item>
+    <ifx-sidebar-item font-weight="normal" icon="image-16">
+      Menu Item
+      <ifx-sidebar-item font-weight="normal">Sub menu item</ifx-sidebar-item>
+      <ifx-sidebar-item font-weight="normal" active="true">Sub menu item</ifx-sidebar-item>
+      <ifx-sidebar-item font-weight="normal">Sub menu item</ifx-sidebar-item>
+    </ifx-sidebar-item>
+    <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank">Menu Item</ifx-sidebar-item>
+    <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank">Menu Item</ifx-sidebar-item>
+  </ifx-sidebar-item>
+  <ifx-sidebar-title>Items group</ifx-sidebar-title>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_self" icon="image-16" number-indicator=""
+    isactionitem="false" active="false">Item 1</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Item
+    2</ifx-sidebar-item>
+</ifx-sidebar>
+
+<h3>Sidebar alternative logo - black</h3>
+<ifx-sidebar logo-variant="alternative" logo-fill="#1d1d1d" logo-orientation="horizontal" application-name="Application Name" collapsible="false" collapsed="false" show-header="true"
+  show-footer="true" initial-collapse="true" terms-of-use="https://yourwebsite.com/terms"
+  imprint="https://yourwebsite.com/imprint" privacy-policy="https://yourwebsite.com/privacy-policy"
+  copyright-text="© 1999 - 2026 Infineon Technologies AG" position="left" fixed="false" logo-href="http://google.com"
+  logo-href-target="_self" footer-target="_blank">
+  <ifx-sidebar-title>Menu Items</ifx-sidebar-title>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item>
+    Section
+    <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+      Item</ifx-sidebar-item>
+    <ifx-sidebar-item font-weight="normal" icon="image-16">
+      Menu Item
+      <ifx-sidebar-item font-weight="normal">Sub menu item</ifx-sidebar-item>
+      <ifx-sidebar-item font-weight="normal" active="true">Sub menu item</ifx-sidebar-item>
+      <ifx-sidebar-item font-weight="normal">Sub menu item</ifx-sidebar-item>
+    </ifx-sidebar-item>
+    <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank">Menu Item</ifx-sidebar-item>
+    <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank">Menu Item</ifx-sidebar-item>
+  </ifx-sidebar-item>
+  <ifx-sidebar-title>Items group</ifx-sidebar-title>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_self" icon="image-16" number-indicator=""
+    isactionitem="false" active="false">Item 1</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Item
+    2</ifx-sidebar-item>
+</ifx-sidebar>
+
+<h3>Sidebar alternative logo - ocean</h3>
+<ifx-sidebar logo-variant="alternative" logo-fill="#06534b" logo-orientation="horizontal" application-name="Application Name" collapsible="false" collapsed="false" show-header="true"
+  show-footer="true" initial-collapse="true" terms-of-use="https://yourwebsite.com/terms"
+  imprint="https://yourwebsite.com/imprint" privacy-policy="https://yourwebsite.com/privacy-policy"
+  copyright-text="© 1999 - 2026 Infineon Technologies AG" position="left" fixed="false" logo-href="http://google.com"
+  logo-href-target="_self" footer-target="_blank">
+  <ifx-sidebar-title>Menu Items</ifx-sidebar-title>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item>
+    Section
+    <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+      Item</ifx-sidebar-item>
+    <ifx-sidebar-item font-weight="normal" icon="image-16">
+      Menu Item
+      <ifx-sidebar-item font-weight="normal">Sub menu item</ifx-sidebar-item>
+      <ifx-sidebar-item font-weight="normal" active="true">Sub menu item</ifx-sidebar-item>
+      <ifx-sidebar-item font-weight="normal">Sub menu item</ifx-sidebar-item>
+    </ifx-sidebar-item>
+    <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank">Menu Item</ifx-sidebar-item>
+    <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank">Menu Item</ifx-sidebar-item>
+  </ifx-sidebar-item>
+  <ifx-sidebar-title>Items group</ifx-sidebar-title>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_self" icon="image-16" number-indicator=""
+    isactionitem="false" active="false">Item 1</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Item
+    2</ifx-sidebar-item>
+</ifx-sidebar>
+
+
+<h2>VERTICAL</h2>
+<h3>Sidebar alternative logo - black</h3>
+<ifx-sidebar logo-variant="alternative" logo-fill="#1d1d1d" logo-orientation="vertical" application-name="Application Name" collapsible="false" collapsed="false" show-header="true"
+  show-footer="true" initial-collapse="true" terms-of-use="https://yourwebsite.com/terms"
+  imprint="https://yourwebsite.com/imprint" privacy-policy="https://yourwebsite.com/privacy-policy"
+  copyright-text="© 1999 - 2026 Infineon Technologies AG" position="left" fixed="false" logo-href="http://google.com"
+  logo-href-target="_self" footer-target="_blank">
+  <ifx-sidebar-title>Menu Items</ifx-sidebar-title>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item>
+    Section
+    <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+      Item</ifx-sidebar-item>
+    <ifx-sidebar-item font-weight="normal" icon="image-16">
+      Menu Item
+      <ifx-sidebar-item font-weight="normal">Sub menu item</ifx-sidebar-item>
+      <ifx-sidebar-item font-weight="normal" active="true">Sub menu item</ifx-sidebar-item>
+      <ifx-sidebar-item font-weight="normal">Sub menu item</ifx-sidebar-item>
+    </ifx-sidebar-item>
+    <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank">Menu Item</ifx-sidebar-item>
+    <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank">Menu Item</ifx-sidebar-item>
+  </ifx-sidebar-item>
+  <ifx-sidebar-title>Items group</ifx-sidebar-title>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_self" icon="image-16" number-indicator=""
+    isactionitem="false" active="false">Item 1</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Item
+    2</ifx-sidebar-item>
+</ifx-sidebar>
+
+<h3>Sidebar alternative logo - ocean</h3>
+<ifx-sidebar logo-variant="alternative" logo-fill="#06534b" logo-orientation="vertical" application-name="Application Name" collapsible="false" collapsed="false" show-header="true"
+  show-footer="true" initial-collapse="true" terms-of-use="https://yourwebsite.com/terms"
+  imprint="https://yourwebsite.com/imprint" privacy-policy="https://yourwebsite.com/privacy-policy"
+  copyright-text="© 1999 - 2026 Infineon Technologies AG" position="left" fixed="false" logo-href="http://google.com"
+  logo-href-target="_self" footer-target="_blank">
+  <ifx-sidebar-title>Menu Items</ifx-sidebar-title>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+    Item</ifx-sidebar-item>
+  <ifx-sidebar-item>
+    Section
+    <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Menu
+      Item</ifx-sidebar-item>
+    <ifx-sidebar-item font-weight="normal" icon="image-16">
+      Menu Item
+      <ifx-sidebar-item font-weight="normal">Sub menu item</ifx-sidebar-item>
+      <ifx-sidebar-item font-weight="normal" active="true">Sub menu item</ifx-sidebar-item>
+      <ifx-sidebar-item font-weight="normal">Sub menu item</ifx-sidebar-item>
+    </ifx-sidebar-item>
+    <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank">Menu Item</ifx-sidebar-item>
+    <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank">Menu Item</ifx-sidebar-item>
+  </ifx-sidebar-item>
+  <ifx-sidebar-title>Items group</ifx-sidebar-title>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_self" icon="image-16" number-indicator=""
+    isactionitem="false" active="false">Item 1</ifx-sidebar-item>
+  <ifx-sidebar-item font-weight="normal" href="https://google.com" target="_blank" icon="image-16">Item
+    2</ifx-sidebar-item>
+</ifx-sidebar>
   </body>
 </html>
