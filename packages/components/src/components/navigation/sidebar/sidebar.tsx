@@ -501,6 +501,8 @@ export class Sidebar {
 			// Remove attributes from all sidebar items
 			this.setSidebarItemAttributes(false);
 		}
+
+		this.setSidebarSeparatorAttributes(this.isCollapsed);
 	}
 
 	private setSidebarItemAttributes(collapsed: boolean) {
@@ -518,12 +520,63 @@ export class Sidebar {
 				// In collapsed mode, section headers must be hidden regardless of icon.
 				if (!item.icon || isSectionItem) {
 					item.setAttribute("data-hide-in-collapsed", "true");
+				} else {
+					item.removeAttribute("data-hide-in-collapsed");
 				}
 			} else {
 				item.removeAttribute("data-sidebar-collapsed");
 				item.removeAttribute("data-hide-in-collapsed");
 			}
 		});
+	}
+
+	private setSidebarSeparatorAttributes(collapsed: boolean) {
+		const children = Array.from(this.el.children);
+		const isVisibleIconItem = (child: Element | undefined) => {
+			if (!child || child.tagName.toLowerCase() !== "ifx-sidebar-item") {
+				return false;
+			}
+
+			const item = child as HTMLIfxSidebarItemElement;
+			const navItem = item.shadowRoot?.querySelector(".sidebar__nav-item");
+			return (
+				Boolean(item.icon) &&
+				!item.hasAttribute("data-hide-in-collapsed") &&
+				!navItem?.classList.contains("header__section")
+			);
+		};
+
+		let index = 0;
+		while (index < children.length) {
+			if (children[index].tagName.toLowerCase() !== "ifx-sidebar-separator") {
+				index++;
+				continue;
+			}
+
+			const runStart = index;
+			while (
+				index < children.length &&
+				children[index].tagName.toLowerCase() === "ifx-sidebar-separator"
+			) {
+				index++;
+			}
+
+			const hasIconItemsOnBothSides =
+				isVisibleIconItem(children[runStart - 1]) &&
+				isVisibleIconItem(children[index]);
+
+			for (let separatorIndex = runStart; separatorIndex < index; separatorIndex++) {
+				const separator = children[separatorIndex];
+				const keepAsSingleDivider =
+					collapsed && hasIconItemsOnBothSides && separatorIndex === runStart;
+
+				if (keepAsSingleDivider || !collapsed) {
+					separator.removeAttribute("data-hide-in-collapsed");
+				} else {
+					separator.setAttribute("data-hide-in-collapsed", "true");
+				}
+			}
+		}
 	}
 
 	private handleHideMenuClick = () => {
